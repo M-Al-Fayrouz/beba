@@ -191,6 +191,8 @@ p{
  box-shadow:0 20px 70px #0005,0 0 35px #e84d9110;
 }
 
+/* GALLERY - توزيع متناسق وملموم وقريب من بعض */
+
 .gallery{
  width:min(100%,640px);
  display:grid;
@@ -391,20 +393,25 @@ video{
 .final-stage{
  width:100%;
  max-width:750px;
- height:72vh;
- overflow:hidden;
+ max-height:65vh;
+ overflow-y:auto;
  position:relative;
  margin-top:14px;
- mask-image:linear-gradient(transparent,black 10%,black 88%,transparent);
- -webkit-mask-image:linear-gradient(transparent,black 10%,black 88%,transparent);
+ padding:8px 15px 30px;
+ scrollbar-width:thin;
+ scrollbar-color:#ff80b544 transparent;
 }
 
 .final-moving-text{
  position:relative;
  width:100%;
- padding:12px 15px 40px;
  transform:translateY(0);
- animation:credits 42s linear forwards;
+ animation:credits 36s linear 1 forwards;
+}
+
+.final-moving-text.settled{
+ animation:none;
+ transform:translateY(0);
 }
 
 .final-moving-text p{
@@ -416,8 +423,8 @@ video{
 }
 
 @keyframes credits{
- from{transform:translateY(0)}
- to{transform:translateY(-75%)}
+ 0%{transform:translateY(12%)}
+ 100%{transform:translateY(0)}
 }
 
 .final-heart{
@@ -520,10 +527,6 @@ footer{
 
  <p id="galleryCount" class="small">اكتشفتي 0 من 6 ذكريات</p>
 
- <button class="btn" id="galleryNext" type="button" onclick="goToVideo()" disabled>
-  نكمل للفيديو ❤️
- </button>
-
 </section>
 
 <div id="photoModal" onclick="if(event.target===this) closePhoto()">
@@ -578,7 +581,9 @@ footer{
 
  <div class="video-frame">
 
-  <video id="myVideo" controls playsinline preload="none">
+  <video id="myVideo" controls playsinline preload="metadata">
+   <source src="copy_759AF201-9356-4305-ACDF-C535CBCB593E 2.mov" type="video/mp4">
+   <source src="copy_759AF201-9356-4305-ACDF-C535CBCB593E%202.mov" type="video/mp4">
    <source src="video.mp4" type="video/mp4">
    المتصفح لا يدعم تشغيل الفيديو
   </video>
@@ -588,10 +593,6 @@ footer{
  <p class="small" style="margin-top:15px">
   خدي وقتك الفيديو معمول مخصوص ليكي ❤️
  </p>
-
- <button class="btn" type="button" onclick="showFinal()">
-  افتحي رسالتي الأخيرة ❤️
- </button>
 
 </section>
 
@@ -603,7 +604,7 @@ footer{
 
  <p>فيه كلام كتير جوايا يمكن المرة دي أعرف أقوله</p>
 
- <div class="final-stage">
+ <div class="final-stage" id="finalStage">
 
   <div class="final-moving-text" id="finalMovingText">
 
@@ -753,7 +754,7 @@ window.addEventListener("DOMContentLoaded", ()=>{
 
 function forceStartMusicOnInteraction(e){
  if(e && e.target && e.target.closest("#musicToggle")) return;
- if(musicWantedByUser && bgMusic.paused && !document.getElementById("videoScreen").classList.contains("active")){
+ if(musicWantedByUser && bgMusic.paused && !allAudioCandidatesFailed && !document.getElementById("videoScreen").classList.contains("active")){
   playBackgroundMusic();
  }
 }
@@ -871,6 +872,7 @@ const photoCaptions=[
 const revealedPhotos=new Set();
 let activePhotoIndex=null;
 let answering=false;
+let pendingAutoAdvanceToVideo=false;
 
 function startGallery(){
  playBackgroundMusic();
@@ -943,15 +945,16 @@ function chooseAnswer(index,button){
 
    document.getElementById("galleryBar").style.width=
    (revealedPhotos.size/6*100)+"%";
-
-   if(revealedPhotos.size===6){
-    document.getElementById("galleryNext").disabled=false;
-   }
   }
+
+  const allSixDone = revealedPhotos.size === 6;
 
   setTimeout(()=>{
    activePhotoIndex=null;
    showScreen("gallery");
+   if(allSixDone){
+    pendingAutoAdvanceToVideo = true;
+   }
    showPhotoModal(photoIdx);
   },950);
  }else{
@@ -981,12 +984,10 @@ function showPhotoModal(index){
 
 function closePhoto(){
  document.getElementById("photoModal").classList.remove("show");
-}
-
-function goToVideo(){
- if(revealedPhotos.size!==6) return;
- closePhoto();
- showScreen("videoScreen");
+ if(pendingAutoAdvanceToVideo && revealedPhotos.size === 6){
+  pendingAutoAdvanceToVideo = false;
+  showScreen("videoScreen");
+ }
 }
 
 const video=document.getElementById("myVideo");
@@ -1045,23 +1046,29 @@ const finalMessage=`
 
 `;
 
+const moving = document.getElementById("finalMovingText");
+moving.addEventListener("animationend", ()=>{
+ moving.classList.add("settled");
+});
+
 function showFinal(){
  document.getElementById("finalText").textContent=
  finalMessage;
 
  showScreen("finalScreen");
 
- const moving=document.getElementById("finalMovingText");
+ moving.classList.remove("settled");
  moving.style.animation="none";
  void moving.offsetHeight;
- moving.style.animation="credits 42s linear forwards";
+ moving.style.animation="credits 36s linear 1 forwards";
 }
 
 function restartFinal(){
- const moving=document.getElementById("finalMovingText");
+ document.getElementById("finalStage").scrollTop = 0;
+ moving.classList.remove("settled");
  moving.style.animation="none";
  void moving.offsetHeight;
- moving.style.animation="credits 42s linear forwards";
+ moving.style.animation="credits 36s linear 1 forwards";
 }
 </script>
 
