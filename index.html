@@ -502,7 +502,7 @@ footer{
 <div id="background"></div>
 <div id="particles"></div>
 
-<audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+<audio id="bgMusic" loop preload="auto"></audio>
 
 <button class="music-btn" id="musicToggle" type="button">
  <span id="musicIcon">🎵</span>
@@ -725,19 +725,32 @@ const bgMusic = document.getElementById("bgMusic");
 const musicToggleBtn = document.getElementById("musicToggle");
 const musicIcon = document.getElementById("musicIcon");
 const musicLabel = document.getElementById("musicLabel");
-let musicWantedByUser = true;
-let musicUnavailable = false;
 
-function hasRealAudio(){
- return !musicUnavailable && bgMusic.readyState >= 1 && (Number.isNaN(bgMusic.duration) || bgMusic.duration > 0);
+const audioCandidates = [
+ "v14044g50000d5r2lmfog65gb89e0j4g.mp3",
+ "song.mp3",
+ "song.MP3",
+ "song.m4a",
+ "song.M4A",
+ "song.wav",
+ "music.mp3",
+ "audio.mp3"
+];
+
+let audioCandidateIdx = 0;
+let musicWantedByUser = true;
+let allAudioCandidatesFailed = false;
+
+function setAudioSource(idx){
+ audioCandidateIdx = idx;
+ allAudioCandidatesFailed = false;
+ bgMusic.src = audioCandidates[audioCandidateIdx];
+ bgMusic.load();
 }
 
+setAudioSource(0);
+
 function updateMusicUi(){
- if(musicUnavailable){
-  musicIcon.textContent = "⚠️";
-  musicLabel.textContent = "شيكي على song.mp3";
-  return;
- }
  if(!bgMusic.paused){
   musicIcon.textContent = "🔊";
   musicLabel.textContent = "الأغنية شغالة";
@@ -748,12 +761,15 @@ function updateMusicUi(){
 }
 
 function playBackgroundMusic(){
- if(musicUnavailable) return;
  musicWantedByUser = true;
+ if(!bgMusic.src){
+  setAudioSource(0);
+ }
  try{
   const promise = bgMusic.play();
   if(promise && typeof promise.then === "function"){
    promise.then(()=>{
+    allAudioCandidatesFailed = false;
     updateMusicUi();
    }).catch(()=>{
     updateMusicUi();
@@ -775,11 +791,10 @@ function pauseBackgroundMusic(keepPreference = true){
 }
 
 function toggleMusic(){
- if(musicUnavailable){
-  musicUnavailable = false;
-  bgMusic.load();
- }
  if(bgMusic.paused){
+  if(allAudioCandidatesFailed){
+   setAudioSource(0);
+  }
   playBackgroundMusic();
  }else{
   pauseBackgroundMusic(false);
@@ -792,15 +807,24 @@ musicToggleBtn.addEventListener("click", function(e){
 });
 
 bgMusic.addEventListener("error", ()=>{
- musicUnavailable = true;
+ if(audioCandidateIdx + 1 < audioCandidates.length){
+  setAudioSource(audioCandidateIdx + 1);
+  if(musicWantedByUser && !document.getElementById("videoScreen").classList.contains("active")){
+   bgMusic.play().catch(()=>{});
+  }
+ }else{
+  allAudioCandidatesFailed = true;
+ }
  updateMusicUi();
 });
 
-bgMusic.addEventListener("loadedmetadata", ()=>{
- if(bgMusic.duration === 0){
-  musicUnavailable = true;
+bgMusic.addEventListener("canplay", ()=>{
+ allAudioCandidatesFailed = false;
+ if(musicWantedByUser && bgMusic.paused && !document.getElementById("videoScreen").classList.contains("active")){
+  bgMusic.play().then(updateMusicUi).catch(updateMusicUi);
+ }else{
+  updateMusicUi();
  }
- updateMusicUi();
 });
 
 bgMusic.addEventListener("play", updateMusicUi);
@@ -808,7 +832,7 @@ bgMusic.addEventListener("pause", updateMusicUi);
 
 document.addEventListener("pointerdown", function unlockAudioOnce(e){
  if(e.target && e.target.closest("#musicToggle")) return;
- if(musicWantedByUser && bgMusic.paused && !musicUnavailable && !document.getElementById("videoScreen").classList.contains("active")){
+ if(musicWantedByUser && bgMusic.paused && !allAudioCandidatesFailed && !document.getElementById("videoScreen").classList.contains("active")){
   playBackgroundMusic();
  }
 }, { once: true });
