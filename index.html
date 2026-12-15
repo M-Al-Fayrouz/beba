@@ -660,32 +660,32 @@ footer{
  <div class="gallery" id="galleryGrid">
 
   <div class="photo-card" onclick="handlePhotoClick(0)">
-   <img src="images/1.jpg" alt="ذكرى 1">
+   <img src="images/IMG_1774.jpg" alt="ذكرى 1">
    <div class="photo-number">01</div>
   </div>
 
   <div class="photo-card" onclick="handlePhotoClick(1)">
-   <img src="images/2.jpg" alt="ذكرى 2">
+   <img src="images/IMG_1775.PNG" alt="ذكرى 2">
    <div class="photo-number">02</div>
   </div>
 
   <div class="photo-card" onclick="handlePhotoClick(2)">
-   <img src="images/3.jpg" alt="ذكرى 3">
+   <img src="images/IMG_1776.jpg" alt="ذكرى 3">
    <div class="photo-number">03</div>
   </div>
 
   <div class="photo-card" onclick="handlePhotoClick(3)">
-   <img src="images/4.jpg" alt="ذكرى 4">
+   <img src="images/IMG_1777.jpg" alt="ذكرى 4">
    <div class="photo-number">04</div>
   </div>
 
   <div class="photo-card" onclick="handlePhotoClick(4)">
-   <img src="images/5.jpg" alt="ذكرى 5">
+   <img src="images/IMG_1778.JPG" alt="ذكرى 5">
    <div class="photo-number">05</div>
   </div>
 
   <div class="photo-card" onclick="handlePhotoClick(5)">
-   <img src="images/6.jpg" alt="ذكرى 6">
+   <img src="images/IMG_1779.JPG" alt="ذكرى 6">
    <div class="photo-number">06</div>
   </div>
 
@@ -1176,6 +1176,15 @@ const questions=[
 
 ];
 
+const photoFiles=[
+ "images/IMG_1774.jpg",
+ "images/IMG_1775.PNG",
+ "images/IMG_1776.jpg",
+ "images/IMG_1777.jpg",
+ "images/IMG_1778.JPG",
+ "images/IMG_1779.JPG"
+];
+
 const photoCaptions=[
 
  "أول ذكرى من حكايتنا ❤️",
@@ -1312,7 +1321,7 @@ function chooseAnswer(index,button){
 function showPhotoModal(index){
 
  document.getElementById("modalImage").src=
- `images/${index+1}.jpg`;
+ photoFiles[index];
 
  document.getElementById("modalCaption").textContent=
  photoCaptions[index];
