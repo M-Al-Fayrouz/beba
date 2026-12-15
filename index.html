@@ -74,7 +74,7 @@ button{cursor:pointer}
  left:16px;
  z-index:30;
  border:1px solid #ffb0d077;
- background:#1b0b20cc;
+ background:#1b0b20dd;
  backdrop-filter:blur(10px);
  color:#ffe4f0;
  padding:9px 15px;
@@ -197,25 +197,24 @@ p{
  box-shadow:0 20px 70px #0005,0 0 35px #e84d9110;
 }
 
-/* GALLERY - كل صورة على مقاسها الطبيعي بدون قص أو سواد */
+/* GALLERY - شبكة منظمة وكل مربع على مقاس صورته بدون عشوائية */
 
 .gallery{
  width:min(100%,760px);
- columns:2 260px;
- column-gap:14px;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+ align-items:start;
  margin-top:22px;
 }
 
 .photo-card{
  position:relative;
- display:inline-block;
  width:100%;
- break-inside:avoid;
- margin-bottom:14px;
  overflow:hidden;
  border-radius:19px;
  border:1px solid #ffb1d344;
- background:transparent;
+ background:#1c0d22;
  cursor:pointer;
  box-shadow:0 8px 25px #0005;
  line-height:0;
@@ -225,8 +224,8 @@ p{
  width:100%;
  height:auto;
  display:block;
- filter:blur(16px) brightness(.55);
- transition:filter .8s ease, transform .5s ease;
+ filter:blur(15px) brightness(.55);
+ transition:filter .8s ease;
 }
 
 .photo-card.revealed img{
@@ -271,7 +270,7 @@ p{
  height:5px;
  background:#ffffff22;
  border-radius:20px;
- margin:12px auto 5px;
+ margin:18px auto 5px;
  overflow:hidden;
 }
 
@@ -282,18 +281,18 @@ p{
  transition:.5s;
 }
 
-/* PHOTO MODAL - يفتح على مقاس الصورة الأصلي بدون سواد */
+/* PHOTO MODAL - المربع/الإطار على قد الصورة بالظبط بدون سواد */
 
 #photoModal{
  position:fixed;
  inset:0;
  z-index:20;
- background:#09050ce6;
- backdrop-filter:blur(10px);
+ background:#09050cd9;
+ backdrop-filter:blur(8px);
  display:none;
  align-items:center;
  justify-content:center;
- padding:20px;
+ padding:16px;
  overflow-y:auto;
 }
 
@@ -303,7 +302,8 @@ p{
  display:inline-flex;
  flex-direction:column;
  align-items:center;
- max-width:92vw;
+ width:fit-content;
+ max-width:94vw;
  text-align:center;
  background:transparent;
 }
@@ -315,13 +315,14 @@ p{
  max-width:90vw;
  max-height:68vh;
  border-radius:18px;
- box-shadow:0 12px 45px #00000099, 0 0 30px #f34e9144;
- background:transparent;
+ border:1px solid #ffb1d355;
+ box-shadow:0 12px 40px #00000099;
 }
 
 #modalCaption{
  color:#ffd0e4;
- margin-top:16px;
+ margin-top:14px;
+ max-width:90vw;
 }
 
 /* QUESTIONS */
@@ -385,7 +386,8 @@ p{
 
 .camera-frame{
  display:inline-block;
- max-width:92vw;
+ width:fit-content;
+ max-width:94vw;
  padding:6px;
  border-radius:22px;
  border:1px solid #ff9ecb66;
@@ -404,7 +406,6 @@ p{
  max-width:88vw;
  max-height:58vh;
  border-radius:17px;
- background:transparent;
 }
 
 #cameraPreview{
@@ -527,7 +528,7 @@ footer{
 
 
 <!-- =========================
-1. الترحيب (يفتح فوراً بدون انتظار وقت)
+1. الترحيب
 ========================= -->
 
 <section class="screen active" id="welcome">
@@ -789,9 +790,15 @@ for(let i=0;i<24;i++){
 const bgMusic = document.getElementById("bgMusic");
 const musicIcon = document.getElementById("musicIcon");
 const musicLabel = document.getElementById("musicLabel");
-let musicWantedByUser = false;
+let musicWantedByUser = true;
+let musicFileMissing = false;
 
 function updateMusicUi(){
+ if(musicFileMissing){
+  musicIcon.textContent = "⚠️";
+  musicLabel.textContent = "ملف song.mp3 ناقص";
+  return;
+ }
  if(!bgMusic.paused){
   musicIcon.textContent = "🔊";
   musicLabel.textContent = "الأغنية شغالة";
@@ -802,6 +809,7 @@ function updateMusicUi(){
 }
 
 function playBackgroundMusic(){
+ if(musicFileMissing) return;
  musicWantedByUser = true;
  const promise = bgMusic.play();
  if(promise && typeof promise.then === "function"){
@@ -818,6 +826,10 @@ function pauseBackgroundMusic(keepPreference = true){
 }
 
 function toggleMusic(){
+ if(musicFileMissing){
+  bgMusic.load();
+  musicFileMissing = false;
+ }
  if(bgMusic.paused){
   playBackgroundMusic();
  }else{
@@ -825,8 +837,28 @@ function toggleMusic(){
  }
 }
 
+bgMusic.addEventListener("error", ()=>{
+ musicFileMissing = true;
+ updateMusicUi();
+});
+
+bgMusic.addEventListener("canplay", ()=>{
+ musicFileMissing = false;
+ if(musicWantedByUser && bgMusic.paused && document.getElementById("welcome").classList.contains("active") === false){
+  playBackgroundMusic();
+ }
+ updateMusicUi();
+});
+
 bgMusic.addEventListener("play", updateMusicUi);
 bgMusic.addEventListener("pause", updateMusicUi);
+
+// تشغيل تلقائي عند أول لمسة أو نقرة في الصفحة
+document.addEventListener("pointerdown", function unlockAudioOnce(){
+ if(musicWantedByUser && bgMusic.paused && !musicFileMissing && !document.getElementById("videoScreen").classList.contains("active")){
+  playBackgroundMusic();
+ }
+}, { once: true });
 
 
 // =======================================
