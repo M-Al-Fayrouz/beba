@@ -572,7 +572,6 @@ footer{
 <div id="background"></div>
 <div id="particles"></div>
 
-<!-- أغنية الخلفية (غيّر song.mp3 لاسم ملف الأغنية عندك) -->
 <audio id="bgMusic" loop preload="auto">
  <source src="song.mp3" type="audio/mpeg">
 </audio>
@@ -660,32 +659,32 @@ footer{
  <div class="gallery" id="galleryGrid">
 
   <div class="photo-card" onclick="handlePhotoClick(0)">
-   <img src="IMG_1774.jpg" alt="ذكرى 1">
+   <img class="gallery-img" alt="ذكرى 1">
    <div class="photo-number">01</div>
   </div>
 
   <div class="photo-card" onclick="handlePhotoClick(1)">
-   <img src="IMG_1775.PNG" alt="ذكرى 2">
+   <img class="gallery-img" alt="ذكرى 2">
    <div class="photo-number">02</div>
   </div>
 
   <div class="photo-card" onclick="handlePhotoClick(2)">
-   <img src="IMG_1776.jpg" alt="ذكرى 3">
+   <img class="gallery-img" alt="ذكرى 3">
    <div class="photo-number">03</div>
   </div>
 
   <div class="photo-card" onclick="handlePhotoClick(3)">
-   <img src="IMG_1777.jpg" alt="ذكرى 4">
+   <img class="gallery-img" alt="ذكرى 4">
    <div class="photo-number">04</div>
   </div>
 
   <div class="photo-card" onclick="handlePhotoClick(4)">
-   <img src="IMG_1778.JPG" alt="ذكرى 5">
+   <img class="gallery-img" alt="ذكرى 5">
    <div class="photo-number">05</div>
   </div>
 
   <div class="photo-card" onclick="handlePhotoClick(5)">
-   <img src="IMG_1779.JPG" alt="ذكرى 6">
+   <img class="gallery-img" alt="ذكرى 6">
    <div class="photo-number">06</div>
   </div>
 
@@ -1185,6 +1184,41 @@ const photoFiles=[
  "IMG_1779.JPG"
 ];
 
+const photoBaseNames=[
+ "IMG_1774",
+ "IMG_1775",
+ "IMG_1776",
+ "IMG_1777",
+ "IMG_1778",
+ "IMG_1779"
+];
+
+const photoExtensions=[".jpg",".JPG",".jpeg",".JPEG",".png",".PNG",".webp",".WEBP"];
+
+function setImageWithFallback(imgEl, index, preferredSrc){
+ const candidates = [];
+ if(preferredSrc) candidates.push(preferredSrc);
+ for(const ext of photoExtensions){
+  const path = `${photoBaseNames[index]}${ext}`;
+  if(!candidates.includes(path)) candidates.push(path);
+ }
+
+ let attempt = 0;
+ imgEl.onerror = function(){
+  attempt++;
+  if(attempt < candidates.length){
+   imgEl.src = candidates[attempt];
+  }else{
+   imgEl.onerror = null;
+  }
+ };
+ imgEl.src = candidates[0];
+}
+
+document.querySelectorAll(".gallery-img").forEach((imgEl, idx)=>{
+ setImageWithFallback(imgEl, idx, photoFiles[idx]);
+});
+
 const photoCaptions=[
 
  "أول ذكرى من حكايتنا ❤️",
@@ -1320,8 +1354,8 @@ function chooseAnswer(index,button){
 
 function showPhotoModal(index){
 
- document.getElementById("modalImage").src=
- photoFiles[index];
+ const modalImg = document.getElementById("modalImage");
+ setImageWithFallback(modalImg, index, photoFiles[index]);
 
  document.getElementById("modalCaption").textContent=
  photoCaptions[index];
