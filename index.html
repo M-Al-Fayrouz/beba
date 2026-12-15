@@ -4,692 +4,1280 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100817">
-<title>إلى أجمل إنسانة ❤️</title>
+<meta name="theme-color" content="#100711">
+<title>إلى روح قلبي ❤️</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-    background:#100817;
-    color:white;
-    font-family:'Cairo',sans-serif;
-    min-height:100vh;
-    overflow-x:hidden;
+:root{
+ --pink:#ff80b5;
+ --rose:#f64f91;
+ --purple:#a45bd1;
+ --dark:#100711;
+ --light:#ffe3ef;
 }
 
-#stars{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    background-image:
-    radial-gradient(2px 2px at 20% 30%,#fff,transparent),
-    radial-gradient(2px 2px at 70% 60%,#ffc0df,transparent),
-    radial-gradient(2px 2px at 40% 80%,#fff,transparent);
-    background-size:180px 180px;
-    opacity:.5;
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--dark);
+ color:white;
+ font-family:'Cairo',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+button,input{font-family:inherit}
+
+button{cursor:pointer}
+
+#background{
+ position:fixed;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 20% 20%,#57203f55,transparent 45%),
+ radial-gradient(ellipse at 80% 70%,#40205055,transparent 45%),
+ linear-gradient(145deg,#100711,#1b0b20,#100711);
+}
+
+#particles{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:1;
+}
+
+.particle{
+ position:absolute;
+ bottom:-40px;
+ color:#ff8fbd;
+ opacity:0;
+ animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:.65}
+ 85%{opacity:.5}
+ 100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
 }
 
 .screen{
-    min-height:100vh;
-    display:none;
-    position:relative;
-    z-index:2;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    text-align:center;
-    padding:25px;
-    animation:appear 1s;
+ position:relative;
+ z-index:2;
+ min-height:100vh;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:30px 18px;
+ animation:screenIn .8s ease;
 }
 
 .screen.active{display:flex}
 
-@keyframes appear{
-    from{opacity:0;transform:translateY(15px)}
-    to{opacity:1;transform:translateY(0)}
+@keyframes screenIn{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
 h1{
-    font-size:clamp(28px,7vw,48px);
-    color:#ffb4d5;
-    margin-bottom:15px;
+ color:#ffb3d2;
+ font-size:clamp(27px,6vw,45px);
+ font-weight:900;
+ line-height:1.6;
+ margin-bottom:12px;
+}
+
+h2{
+ color:#ffc4dd;
+ font-size:clamp(21px,5vw,30px);
+ margin-bottom:15px;
 }
 
 p{
-    line-height:2;
-    font-size:17px;
-    color:#f4dce9;
+ color:#f6dce9;
+ line-height:2;
+ font-size:16px;
 }
 
-.heart{
-    font-size:85px;
-    animation:beat 1s infinite;
-    filter:drop-shadow(0 0 20px #ff4e9b);
+.small{
+ font-size:13px;
+ color:#c9a9bb;
 }
 
-@keyframes beat{
-    50%{transform:scale(1.2)}
+.main-heart{
+ font-size:95px;
+ display:inline-block;
+ filter:drop-shadow(0 0 25px #ff4d9c);
+ animation:heartbeat 1.25s infinite;
+ user-select:none;
 }
 
-button{
-    border:none;
-    background:linear-gradient(135deg,#ff4e9b,#b34cce);
-    color:white;
-    padding:14px 35px;
-    border-radius:40px;
-    font-family:inherit;
-    font-size:17px;
-    font-weight:bold;
-    margin-top:25px;
-    cursor:pointer;
-    box-shadow:0 0 25px #ff4e9b55;
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.16)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.12)}
 }
 
-.card{
-    background:#ffffff0c;
-    border:1px solid #ffafd355;
-    border-radius:25px;
-    padding:25px;
-    width:min(100%,480px);
-    box-shadow:0 0 40px #ff4e9b18;
+.glow{
+ text-shadow:0 0 25px #ff68a5;
 }
 
-input{
-    width:100%;
-    padding:15px;
-    border-radius:15px;
-    border:1px solid #ffafd3;
-    background:#ffffff10;
-    color:white;
-    font-family:inherit;
-    font-size:17px;
-    text-align:center;
-    margin-top:20px;
-    outline:none;
+.btn{
+ border:1px solid #ffb0d0;
+ color:white;
+ padding:13px 30px;
+ border-radius:50px;
+ background:linear-gradient(120deg,#f34e91,#a64ac8);
+ box-shadow:0 5px 30px #e54b9150;
+ font-size:16px;
+ font-weight:800;
+ margin-top:22px;
+ transition:.3s;
 }
 
-input::placeholder{color:#d7a8c1}
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 35px #e54b9180;
+}
 
-.feedback{
-    margin-top:15px;
-    color:#ff9bc9;
+.btn:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+ transform:none;
+}
+
+.glass{
+ width:min(100%,520px);
+ padding:30px 22px;
+ border:1px solid #ffb3d333;
+ background:linear-gradient(145deg,#ffffff12,#ffffff05);
+ backdrop-filter:blur(16px);
+ border-radius:27px;
+ box-shadow:0 20px 70px #0005,0 0 35px #e84d9110;
 }
 
 .counter{
-    font-size:clamp(22px,5vw,35px);
-    color:#ffafd3;
-    margin:20px;
-    font-weight:bold;
+ font-size:clamp(20px,5vw,30px);
+ font-weight:800;
+ color:#ffafd0;
+ margin:20px 0;
+ direction:rtl;
 }
 
-.photo{
-    width:100%;
-    max-width:400px;
-    max-height:55vh;
-    object-fit:contain;
-    border-radius:20px;
-    margin:20px auto;
-    box-shadow:0 0 35px #ff4e9b55;
-}
+/* SECRET */
 
-video{
-    width:100%;
-    max-width:600px;
-    border-radius:20px;
-    margin-top:20px;
-}
-
-.final-message{
-    font-family:'Amiri',serif;
-    font-size:24px;
-    line-height:2.2;
-    white-space:pre-line;
-    color:#ffe0ef;
-}
-
-.progress{
-    width:min(300px,80%);
-    height:6px;
-    background:#ffffff20;
-    border-radius:10px;
-    margin:20px;
-}
-
-.bar{
-    height:100%;
-    background:#ff65a9;
-    width:0;
-    border-radius:10px;
-    transition:.5s;
-}
-
-/* القلب السري */
 #secretHeart{
-    cursor:pointer;
-    user-select:none;
-    -webkit-user-select:none;
-    touch-action:manipulation;
+ touch-action:none;
+ cursor:pointer;
+}
+
+.hold-hint{
+ font-size:12px;
+ color:#b99aab;
+ margin-top:15px;
+}
+
+#holdProgress{
+ width:75px;
+ height:4px;
+ background:#ffffff25;
+ margin:14px auto;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+#holdBar{
+ height:100%;
+ width:0;
+ background:#ff80b5;
+ transition:width .1s linear;
 }
 
 #secretBox{
-    display:none;
-    width:100%;
-    max-width:300px;
-    margin-top:20px;
+ display:none;
+ margin:20px auto 0;
+ max-width:300px;
 }
 
-#secretError{
-    color:#ff8fba;
-    margin-top:10px;
+.secret-input{
+ width:100%;
+ background:#ffffff0d;
+ border:1px solid #ff9fc8;
+ color:white;
+ padding:15px;
+ border-radius:15px;
+ text-align:center;
+ font-size:22px;
+ letter-spacing:8px;
+ outline:none;
 }
 
+#secretError{color:#ff80b5;margin-top:10px}
+
+/* GALLERY */
+
+.gallery{
+ width:min(100%,700px);
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+ margin-top:22px;
+}
+
+.photo-card{
+ position:relative;
+ overflow:hidden;
+ border-radius:19px;
+ border:1px solid #ffb1d344;
+ background:#321c32;
+ cursor:pointer;
+ box-shadow:0 8px 25px #0005;
+}
+
+.photo-card:nth-child(1),
+.photo-card:nth-child(4){height:240px}
+
+.photo-card:nth-child(2),
+.photo-card:nth-child(3){height:190px}
+
+.photo-card:nth-child(5),
+.photo-card:nth-child(6){height:220px}
+
+.photo-card img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ filter:blur(13px) brightness(.55);
+ transition:1s;
+}
+
+.photo-card.revealed img{
+ filter:blur(0) brightness(1);
+}
+
+.photo-number{
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:30px;
+ color:white;
+ text-shadow:0 2px 15px #000;
+ background:#0002;
+ pointer-events:none;
+}
+
+.photo-card.revealed .photo-number{
+ opacity:0;
+}
+
+.photo-card:after{
+ content:"اضغطي لاكتشاف الذكرى ❤️";
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ background:linear-gradient(transparent,#000b);
+ padding:22px 5px 10px;
+ font-size:11px;
+ color:white;
+}
+
+.photo-card.revealed:after{display:none}
+
+.gallery-progress{
+ width:min(300px,85%);
+ height:5px;
+ background:#ffffff22;
+ border-radius:20px;
+ margin:20px auto 5px;
+ overflow:hidden;
+}
+
+#galleryBar{
+ width:0%;
+ height:100%;
+ background:#ff80b5;
+ transition:.5s;
+}
+
+/* PHOTO MODAL */
+
+#photoModal{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ background:#09050cee;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+#photoModal.show{display:flex}
+
+.modal-content{
+ width:min(100%,500px);
+ text-align:center;
+}
+
+#modalImage{
+ width:100%;
+ max-height:65vh;
+ object-fit:contain;
+ border-radius:20px;
+ box-shadow:0 0 40px #f34e9155;
+}
+
+#modalCaption{
+ color:#ffd0e4;
+ margin-top:18px;
+}
+
+/* QUESTIONS */
+
+.question-number{
+ color:#ff9fc7;
+ font-size:13px;
+ letter-spacing:2px;
+ margin-bottom:10px;
+}
+
+.option-list{
+ display:grid;
+ gap:12px;
+ margin-top:25px;
+}
+
+.option{
+ width:100%;
+ border:1px solid #ff9bc644;
+ background:#ffffff0b;
+ border-radius:16px;
+ padding:15px;
+ color:#ffe4f0;
+ font-size:16px;
+ text-align:center;
+ transition:.25s;
+}
+
+.option:hover{
+ border-color:#ff8ebd;
+ background:#ff6ca51c;
+ transform:translateY(-2px);
+}
+
+.option.correct{
+ background:#2b8e6744;
+ border-color:#70e4a6;
+}
+
+.option.wrong{
+ background:#b53b5b33;
+ border-color:#ff7e9e;
+ animation:shake .3s;
+}
+
+@keyframes shake{
+ 25%{transform:translateX(5px)}
+ 50%{transform:translateX(-5px)}
+ 75%{transform:translateX(5px)}
+}
+
+#questionFeedback{
+ margin-top:15px;
+ min-height:30px;
+ color:#ffafd0;
+ font-size:14px;
+}
+
+/* VIDEO */
+
+.video-frame{
+ width:min(100%,850px);
+ padding:8px;
+ border-radius:23px;
+ border:1px solid #ff9ecb66;
+ background:linear-gradient(135deg,#ff78ae44,#9e5bc544);
+ box-shadow:0 0 55px #e84d9133;
+ margin-top:20px;
+}
+
+video{
+ width:100%;
+ display:block;
+ border-radius:17px;
+ max-height:70vh;
+ background:#000;
+}
+
+/* FINAL */
+
+#finalScreen{
+ overflow:hidden;
+}
+
+.final-stage{
+ width:100%;
+ max-width:750px;
+ height:75vh;
+ overflow:hidden;
+ position:relative;
+ mask-image:linear-gradient(transparent,black 12%,black 85%,transparent);
+ -webkit-mask-image:linear-gradient(transparent,black 12%,black 85%,transparent);
+}
+
+.final-moving-text{
+ position:absolute;
+ top:100%;
+ width:100%;
+ padding:20px 15px;
+ animation:credits 100s linear forwards;
+}
+
+.final-moving-text p{
+ font-family:'Amiri',serif;
+ font-size:clamp(22px,5vw,30px);
+ line-height:2.25;
+ color:#ffe0ed;
+ white-space:pre-line;
+}
+
+@keyframes credits{
+ from{transform:translateY(0)}
+ to{transform:translateY(-120%)}
+}
+
+.final-heart{
+ font-size:65px;
+ animation:heartbeat 1.2s infinite;
+ margin-bottom:15px;
+}
+
+footer{
+ color:#d6a6bc;
+ font-size:12px;
+ margin-top:20px;
+}
+
+@media(max-width:420px){
+ .screen{padding:23px 14px}
+ .glass{padding:25px 16px}
+ .photo-card:nth-child(1),
+ .photo-card:nth-child(4){height:210px}
+ .photo-card:nth-child(2),
+ .photo-card:nth-child(3){height:175px}
+ .photo-card:nth-child(5),
+ .photo-card:nth-child(6){height:190px}
+}
 </style>
 </head>
 
 <body>
 
-<div id="stars"></div>
+<div id="background"></div>
+<div id="particles"></div>
 
-<!-- شاشة الانتظار -->
+<!-- =========================
+     1. شاشة البداية
+========================= -->
+
 <section class="screen active" id="waiting">
 
-    <div class="heart" id="secretHeart">❤️</div>
+ <div class="main-heart" id="secretHeart">❤️</div>
 
-    <h1>فيه مفاجأة مستنياكي</h1>
+ <h1 class="glow">فيه حكاية مستنياكي...</h1>
 
-    <p>بس كل حاجة حلوة وليها معادها...</p>
+ <p>حكاية صغيرة، بس كل تفصيلة فيها معمولة علشانك.</p>
 
-    <div class="counter" id="timer">
-        جارٍ التحقق من الوقت...
-    </div>
+ <div class="counter" id="timer">جارٍ التحقق من الوقت...</div>
 
-    <p>استني اللحظة اللي تستاهليها يا أجمل حاجة في حياتي ✨</p>
+ <p class="small">16 ديسمبر 2026 · يوم مميز لإنسانة مميزة</p>
 
-    <div id="secretBox">
+ <div id="holdProgress">
+  <div id="holdBar"></div>
+ </div>
 
-        <p>اكتبي الرمز السري 🔐</p>
+ <p class="hold-hint">فيه سر صغير... اضغطي على القلب باستمرار 💗</p>
 
-        <input
-            id="secretCode"
-            type="password"
-            inputmode="numeric"
-            maxlength="5"
-            placeholder="الرمز السري">
-
-        <button onclick="unlockSecret()">
-            فتح المفاجأة ❤️
-        </button>
-
-        <p id="secretError"></p>
-
-    </div>
+ <div id="secretBox">
+  <p>عرفتي توصلي للسر؟ اكتبي الرقم ❤️</p>
+  <input
+   class="secret-input"
+   id="secretCode"
+   type="password"
+   inputmode="numeric"
+   maxlength="5"
+   placeholder="•••••">
+  <button class="btn" onclick="unlockSecret()">افتحي المفاجأة</button>
+  <p id="secretError"></p>
+ </div>
 
 </section>
 
 
-<!-- شاشة البداية -->
+<!-- =========================
+     2. الترحيب
+========================= -->
+
 <section class="screen" id="welcome">
 
-    <div class="heart">💗</div>
+ <div class="main-heart">💗</div>
 
-    <h1>كل سنة وإنتِ طيبة يا حبيبتي</h1>
+ <h1>كل سنة وإنتِ طيبة يا روح قلبي</h1>
 
-    <p>النهارده مش يوم عادي...</p>
+ <div class="glass">
+  <p>
+   النهارده مش مجرد عيد ميلاد...
+   <br>
+   النهارده يوم اتولدت فيه أجمل حكاية.
+   <br>
+   وعشان اليوم ده مميز، عملتلك حاجة صغيرة من قلبي.
+  </p>
+ </div>
 
-    <p>النهارده اليوم اللي اتولدت فيه أجمل إنسانة في الدنيا.</p>
-
-    <button onclick="startQuestions()">
-        افتحي مفاجأتك ❤️
-    </button>
+ <button class="btn" onclick="startGallery()">
+  يلا نبدأ حكايتنا ❤️
+ </button>
 
 </section>
 
 
-<!-- الأسئلة -->
+<!-- =========================
+     3. معرض الصور
+========================= -->
+
+<section class="screen" id="gallery">
+
+ <h1>ست ذكريات... وحكاية واحدة ❤️</h1>
+
+ <p>كل صورة وراها ذكرى، افتحيهم واحدة واحدة.</p>
+
+ <div class="gallery" id="galleryGrid">
+
+  <div class="photo-card" onclick="openPhoto(0)">
+   <img src="images/1.jpg" alt="ذكرى 1">
+   <div class="photo-number">01</div>
+  </div>
+
+  <div class="photo-card" onclick="openPhoto(1)">
+   <img src="images/2.jpg" alt="ذكرى 2">
+   <div class="photo-number">02</div>
+  </div>
+
+  <div class="photo-card" onclick="openPhoto(2)">
+   <img src="images/3.jpg" alt="ذكرى 3">
+   <div class="photo-number">03</div>
+  </div>
+
+  <div class="photo-card" onclick="openPhoto(3)">
+   <img src="images/4.jpg" alt="ذكرى 4">
+   <div class="photo-number">04</div>
+  </div>
+
+  <div class="photo-card" onclick="openPhoto(4)">
+   <img src="images/5.jpg" alt="ذكرى 5">
+   <div class="photo-number">05</div>
+  </div>
+
+  <div class="photo-card" onclick="openPhoto(5)">
+   <img src="images/6.jpg" alt="ذكرى 6">
+   <div class="photo-number">06</div>
+  </div>
+
+ </div>
+
+ <div class="gallery-progress">
+  <div id="galleryBar"></div>
+ </div>
+
+ <p id="galleryCount" class="small">اكتشفتي 0 من 6 ذكريات</p>
+
+ <button class="btn" id="galleryNext" onclick="goQuestions()" disabled>
+  نكمل حكايتنا ❤️
+ </button>
+
+</section>
+
+
+<!-- نافذة الصورة -->
+
+<div id="photoModal">
+
+ <div class="modal-content">
+
+  <img id="modalImage" src="" alt="ذكرى">
+
+  <h2 id="modalCaption">ذكرى جميلة ❤️</h2>
+
+  <p id="modalNumber"></p>
+
+  <button class="btn" onclick="closePhoto()">
+   رجوع للذكريات
+  </button>
+
+ </div>
+
+</div>
+
+
+<!-- =========================
+     4. الأسئلة
+========================= -->
+
 <section class="screen" id="questions">
 
-    <div class="card">
+ <div class="glass">
 
-        <h1 id="questionTitle">سؤال رقم 1 💕</h1>
+  <div class="question-number" id="questionNumber">
+   QUESTION 01 / 06
+  </div>
 
-        <p id="questionText"></p>
+  <h2 id="questionTitle">سؤال ليكي ❤️</h2>
 
-        <input
-            id="answer"
-            placeholder="اكتبي إجابتك هنا...">
+  <p id="questionText"></p>
 
-        <div class="feedback" id="feedback"></div>
+  <div class="option-list" id="optionList"></div>
 
-        <button onclick="checkAnswer()">
-            تأكيد الإجابة
-        </button>
+  <div id="questionFeedback"></div>
 
-    </div>
+ </div>
 
 </section>
 
 
-<!-- الصور -->
-<section class="screen" id="photos">
+<!-- =========================
+     5. الفيديو
+========================= -->
 
-    <h1 id="photoTitle">ذكرياتنا ❤️</h1>
-
-    <img id="photo" class="photo" src="" alt="ذكريات جميلة">
-
-    <p id="photoCaption"></p>
-
-    <div class="progress">
-        <div class="bar" id="photoBar"></div>
-    </div>
-
-    <button onclick="nextPhoto()">
-        الصورة اللي بعدها ❤️
-    </button>
-
-</section>
-
-
-<!-- الفيديو -->
 <section class="screen" id="videoScreen">
 
-    <h1>وفي الآخر... رسالة ليكي 🎬</h1>
+ <div class="main-heart">🎬</div>
 
-    <p>فيه حاجة عايزك تشوفيها للآخر.</p>
+ <h1>وصلنا لآخر الحكاية...</h1>
 
-    <video id="myVideo" controls playsinline>
-        <source src="video.mp4" type="video/mp4">
-        المتصفح لا يدعم تشغيل الفيديو.
-    </video>
+ <p>بس قبل ما أقولك آخر حاجة، عايزك تشوفي الفيديو ده للآخر.</p>
 
-    <button onclick="showFinal()">
-        كمّلي ❤️
-    </button>
+ <div class="video-frame">
+
+  <video id="myVideo" controls playsinline preload="metadata">
+   <source src="video.mp4" type="video/mp4">
+   المتصفح لا يدعم تشغيل الفيديو.
+  </video>
+
+ </div>
+
+ <p class="small" style="margin-top:15px">
+  خدي وقتك... الفيديو معمول مخصوص ليكي ❤️
+ </p>
+
+ <button class="btn" onclick="showFinal()">
+  افتحي رسالتي الأخيرة ❤️
+ </button>
 
 </section>
 
 
-<!-- النهاية -->
+<!-- =========================
+     6. النهاية
+========================= -->
+
 <section class="screen" id="finalScreen">
 
-    <div class="heart">❤️</div>
+ <div class="final-heart">❤️</div>
 
-    <h1>إلى حبيبتي...</h1>
+ <h1>إلى روح قلبي...</h1>
 
-    <div class="final-message" id="finalText"></div>
+ <p>فيه كلام كتير جوايا، يمكن المرة دي أعرف أقوله.</p>
 
-    <p style="margin-top:30px;color:#ffafd3">
-        16 / 12 / 2026
-    </p>
+ <div class="final-stage">
 
-    <p>بحبك ❤️</p>
+  <div class="final-moving-text" id="finalMovingText">
+
+   <p id="finalText"></p>
+
+  </div>
+
+ </div>
+
+ <button class="btn" onclick="restartFinal()">
+  اقري الرسالة من الأول ❤️
+ </button>
+
+ <footer>16 · 12 · 2026 — بحبك ❤️</footer>
 
 </section>
 
 
 <script>
 
-// ======================================
-// 1- الوقت العالمي
-// ======================================
+// =======================================
+// 1. قلوب متحركة
+// =======================================
+
+const particles = document.getElementById("particles");
+
+for(let i=0;i<24;i++){
+
+ const heart = document.createElement("div");
+
+ heart.className="particle";
+ heart.textContent=["♡","♥","❤","✦"][i%4];
+
+ heart.style.left=Math.random()*100+"%";
+ heart.style.fontSize=(12+Math.random()*20)+"px";
+ heart.style.animationDuration=(9+Math.random()*13)+"s";
+ heart.style.animationDelay=(Math.random()*12)+"s";
+
+ particles.appendChild(heart);
+
+}
+
+
+// =======================================
+// 2. الوقت العالمي
+// =======================================
 
 const UNLOCK_TIME =
 new Date("2026-12-16T00:00:00+02:00").getTime();
 
-let serverStart = null;
 let serverTime = null;
+let serverStart = null;
+let timeUnlocked = false;
 
 async function getWorldTime(){
 
-    try{
+ try{
 
-        const response = await fetch(
-            "https://timeapi.io/api/Time/current/zone?timeZone=Africa/Cairo",
-            {cache:"no-store"}
-        );
+  const response=await fetch(
+   "https://timeapi.io/api/Time/current/zone?timeZone=Africa/Cairo",
+   {cache:"no-store"}
+  );
 
-        if(!response.ok) throw new Error("Time unavailable");
+  if(!response.ok) throw new Error();
 
-        const data = await response.json();
+  const data=await response.json();
 
-        const timestamp = new Date(data.dateTime).getTime();
+  const timestamp=new Date(data.dateTime).getTime();
 
-        if(!Number.isFinite(timestamp)){
-            throw new Error("Invalid time");
-        }
+  if(!Number.isFinite(timestamp)) throw new Error();
 
-        serverStart = Date.now();
-        serverTime = timestamp;
+  serverTime=timestamp;
+  serverStart=Date.now();
 
-        checkTime();
+  updateClock();
 
-    }catch(error){
+ }catch(e){
 
-        document.getElementById("timer").textContent =
-        "تعذر التحقق من الوقت العالمي. حاولي تحديث الصفحة.";
+  document.getElementById("timer").textContent=
+  "تعذر الاتصال بخدمة الوقت العالمي";
 
-    }
+ }
 
 }
 
 function trustedNow(){
 
-    if(serverStart === null) return null;
+ if(serverTime===null) return null;
 
-    return serverTime + (Date.now()-serverStart);
-
-}
-
-function checkTime(){
-
-    const now = trustedNow();
-
-    if(now === null) return;
-
-    if(now >= UNLOCK_TIME){
-
-        showScreen("welcome");
-        return;
-
-    }
-
-    const remaining = UNLOCK_TIME-now;
-
-    const days = Math.floor(remaining/86400000);
-    const hours = Math.floor((remaining%86400000)/3600000);
-    const minutes = Math.floor((remaining%3600000)/60000);
-    const seconds = Math.floor((remaining%60000)/1000);
-
-    document.getElementById("timer").textContent =
-    `${days} يوم | ${hours} ساعة | ${minutes} دقيقة | ${seconds} ثانية`;
-
-    setTimeout(checkTime,1000);
+ return serverTime+(Date.now()-serverStart);
 
 }
 
+function updateClock(){
 
-// ======================================
-// 2- الفتح السري: الضغط 7 ثوانٍ
-// ======================================
+ const now=trustedNow();
 
-let secretTimer = null;
-let secretOpened = false;
+ if(now===null) return;
 
-const heart = document.getElementById("secretHeart");
+ if(now>=UNLOCK_TIME){
 
-heart.addEventListener("pointerdown",function(e){
+  timeUnlocked=true;
+  showScreen("welcome");
+  return;
 
-    e.preventDefault();
+ }
 
-    if(secretOpened) return;
+ const diff=UNLOCK_TIME-now;
 
-    clearTimeout(secretTimer);
+ const days=Math.floor(diff/86400000);
+ const hours=Math.floor(diff%86400000/3600000);
+ const mins=Math.floor(diff%3600000/60000);
+ const secs=Math.floor(diff%60000/1000);
 
-    secretTimer = setTimeout(function(){
+ document.getElementById("timer").textContent=
+ `${days} يوم · ${hours} ساعة · ${mins} دقيقة · ${secs} ثانية`;
 
-        secretOpened = true;
-
-        document.getElementById("secretBox").style.display =
-        "block";
-
-        document.getElementById("secretCode").focus();
-
-    },7000);
-
-});
-
-function stopSecretTimer(){
-
-    clearTimeout(secretTimer);
+ setTimeout(updateClock,1000);
 
 }
 
-heart.addEventListener("pointerup",stopSecretTimer);
-heart.addEventListener("pointercancel",stopSecretTimer);
-heart.addEventListener("pointerleave",stopSecretTimer);
+
+// =======================================
+// 3. الفتح السري
+// =======================================
+
+const heartButton=document.getElementById("secretHeart");
+const holdBar=document.getElementById("holdBar");
+
+let holdTimer=null;
+let holdStart=null;
+let secretOpened=false;
+let holdAnimation=null;
+
+function startHold(e){
+
+ e.preventDefault();
+
+ if(secretOpened) return;
+
+ clearTimeout(holdTimer);
+
+ holdStart=Date.now();
+
+ holdBar.style.width="0%";
+
+ cancelAnimationFrame(holdAnimation);
+
+ function animateHold(){
+
+  if(!holdStart || secretOpened) return;
+
+  const progress=Math.min((Date.now()-holdStart)/7000,1);
+
+  holdBar.style.width=(progress*100)+"%";
+
+  if(progress<1){
+   holdAnimation=requestAnimationFrame(animateHold);
+  }
+
+ }
+
+ animateHold();
+
+ holdTimer=setTimeout(()=>{
+
+  secretOpened=true;
+
+  holdBar.style.width="100%";
+
+  document.getElementById("secretBox").style.display="block";
+
+  document.getElementById("secretCode").focus();
+
+ },7000);
+
+}
+
+function stopHold(){
+
+ clearTimeout(holdTimer);
+
+ holdStart=null;
+
+ cancelAnimationFrame(holdAnimation);
+
+ if(!secretOpened){
+  holdBar.style.width="0%";
+ }
+
+}
+
+heartButton.addEventListener("pointerdown",startHold);
+heartButton.addEventListener("pointerup",stopHold);
+heartButton.addEventListener("pointercancel",stopHold);
+heartButton.addEventListener("pointerleave",stopHold);
 
 function unlockSecret(){
 
-    const code =
-    document.getElementById("secretCode").value.trim();
+ const code=document.getElementById("secretCode").value.trim();
 
-    if(code === "25209"){
+ if(code==="25209"){
 
-        showScreen("welcome");
+  showScreen("welcome");
 
-    }else{
+ }else{
 
-        document.getElementById("secretError").textContent =
-        "الرمز غير صحيح ❤️";
+  document.getElementById("secretError").textContent=
+  "الرمز مش صحيح، حاولي تاني ❤️";
 
-    }
-
-}
-
-
-// ======================================
-// 3- الأسئلة والأجوبة
-// ======================================
-
-const questions = [
-
-    {
-        question:"اكتبي السؤال الأول هنا ❤️",
-        answer:"الإجابة الأولى",
-        error:"فكري شوية يا قلبي 😘"
-    },
-
-    {
-        question:"اكتبي السؤال الثاني هنا 💗",
-        answer:"الإجابة الثانية",
-        error:"مش دي الإجابة يا حبيبتي ❤️"
-    },
-
-    {
-        question:"اكتبي السؤال الثالث هنا 💕",
-        answer:"الإجابة الثالثة",
-        error:"حاولي تاني يا أجمل واحدة"
-    }
-
-];
-
-let questionIndex = 0;
-
-function startQuestions(){
-
-    questionIndex = 0;
-
-    loadQuestion();
-
-    showScreen("questions");
+ }
 
 }
 
-function loadQuestion(){
+document.getElementById("secretCode")
+.addEventListener("keydown",function(e){
 
-    document.getElementById("questionTitle").textContent =
-    `سؤال رقم ${questionIndex+1} ❤️`;
-
-    document.getElementById("questionText").textContent =
-    questions[questionIndex].question;
-
-    document.getElementById("answer").value = "";
-
-    document.getElementById("feedback").textContent = "";
-
-}
-
-function checkAnswer(){
-
-    const userAnswer =
-    document.getElementById("answer").value.trim();
-
-    const correctAnswer =
-    questions[questionIndex].answer.trim();
-
-    if(
-        userAnswer.toLowerCase() ===
-        correctAnswer.toLowerCase()
-    ){
-
-        questionIndex++;
-
-        if(questionIndex < questions.length){
-
-            loadQuestion();
-
-        }else{
-
-            showScreen("photos");
-
-            loadPhoto();
-
-        }
-
-    }else{
-
-        document.getElementById("feedback").textContent =
-        questions[questionIndex].error;
-
-    }
-
-}
-
-
-// ======================================
-// 4- الصور
-// ======================================
-
-const memories = [
-
-    {
-        image:"images/1.jpg",
-        caption:"أجمل ذكرى ❤️"
-    },
-
-    {
-        image:"images/2.jpg",
-        caption:"كل صورة ليكي ليها حكاية 💗"
-    },
-
-    {
-        image:"images/3.jpg",
-        caption:"وأجمل لحظاتي هي اللي بتكون معاكي ✨"
-    },
-
-    {
-        image:"images/4.jpg",
-        caption:"لسه فيه ذكريات كتير مستنيانا ❤️"
-    }
-
-];
-
-let photoIndex = 0;
-
-function loadPhoto(){
-
-    const memory = memories[photoIndex];
-
-    document.getElementById("photo").src =
-    memory.image;
-
-    document.getElementById("photoCaption").textContent =
-    memory.caption;
-
-    document.getElementById("photoTitle").textContent =
-    `ذكرى رقم ${photoIndex+1} من ${memories.length}`;
-
-    document.getElementById("photoBar").style.width =
-    ((photoIndex+1)/memories.length*100)+"%";
-
-}
-
-function nextPhoto(){
-
-    photoIndex++;
-
-    if(photoIndex < memories.length){
-
-        loadPhoto();
-
-    }else{
-
-        showScreen("videoScreen");
-
-        document.getElementById("myVideo")
-        .play().catch(()=>{});
-
-    }
-
-}
-
-
-// ======================================
-// 5- الفيديو
-// ======================================
-
-document.getElementById("myVideo")
-.addEventListener("ended",function(){
-
-    showFinal();
+ if(e.key==="Enter") unlockSecret();
 
 });
 
 
-// ======================================
-// 6- الرسالة الأخيرة
-// ======================================
+// =======================================
+// 4. إدارة الشاشات
+// =======================================
 
-const finalMessage = `
-كل سنة وإنتِ أجمل حاجة حصلتلي ❤️
+function showScreen(id){
 
-مش عارف أوصفلك قد إيه وجودك في حياتي
-بيفرق معايا وقد إيه إنتِ غالية عندي.
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
 
-أتمنى السنة الجديدة من عمرك تكون مليانة
-فرحة ونجاح وضحكة مبتفارقش وشك.
+ document.getElementById(id).classList.add("active");
 
-ونفسي أفضل دايماً سبب من أسباب سعادتك.
+ window.scrollTo(0,0);
+
+}
+
+
+// =======================================
+// 5. معرض الصور
+// =======================================
+
+const photoCaptions=[
+
+ "أول ذكرى من حكايتنا ❤️",
+ "تفصيلة صغيرة بس غالية عندي 💗",
+ "كل صورة وليها إحساس مختلف",
+ "أيام نفسي تفضل معانا للأبد",
+ "ضحكتك أحلى حاجة في الصورة",
+ "والأجمل لسه جاي إن شاء الله ❤️"
+
+];
+
+const revealedPhotos=new Set();
+
+function startGallery(){
+
+ showScreen("gallery");
+
+}
+
+function openPhoto(index){
+
+ if(revealedPhotos.has(index)){
+
+  showPhotoModal(index);
+  return;
+
+ }
+
+ revealedPhotos.add(index);
+
+ const cards=document.querySelectorAll(".photo-card");
+
+ cards[index].classList.add("revealed");
+
+ document.getElementById("galleryCount").textContent=
+ `اكتشفتي ${revealedPhotos.size} من 6 ذكريات`;
+
+ document.getElementById("galleryBar").style.width=
+ (revealedPhotos.size/6*100)+"%";
+
+ if(revealedPhotos.size===6){
+
+  document.getElementById("galleryNext").disabled=false;
+
+ }
+
+ showPhotoModal(index);
+
+}
+
+function showPhotoModal(index){
+
+ document.getElementById("modalImage").src=
+ `images/${index+1}.jpg`;
+
+ document.getElementById("modalCaption").textContent=
+ photoCaptions[index];
+
+ document.getElementById("modalNumber").textContent=
+ `الذكرى ${index+1} من 6`;
+
+ document.getElementById("photoModal").classList.add("show");
+
+}
+
+function closePhoto(){
+
+ document.getElementById("photoModal").classList.remove("show");
+
+}
+
+function goQuestions(){
+
+ if(revealedPhotos.size!==6) return;
+
+ closePhoto();
+
+ questionIndex=0;
+
+ showQuestion();
+
+}
+
+
+// =======================================
+// 6. الأسئلة الستة
+// =======================================
+
+const questions=[
+
+ {
+  title:"فاكرة أول اعتراف؟ ❤️",
+  text:"إمتى أول مرة اعترفتلك بحبي؟",
+  options:["13 / 8","14 / 8","15 / 8"],
+  correct:0
+ },
+
+ {
+  title:"اسم بنتنا المستقبلية 💗",
+  text:"هنسمي بنتنا إيه؟",
+  options:["مريم","روح","ملاكة"],
+  correct:1
+ },
+
+ {
+  title:"ليه بحبك؟ ❤️",
+  text:"بحبك عشان إنتِ...",
+  options:["حلوة","قمر","عسل","جميع ما سبق"],
+  correct:3
+ },
+
+ {
+  title:"اختبري ذاكرتك 😘",
+  text:"عيد ميلادي أنا إمتى؟",
+  options:["2 / 5","5 / 2","15 / 5"],
+  correct:0
+ },
+
+ {
+  title:"سؤال عن مستقبلنا 🥹",
+  text:"هنجيب كام طفل؟",
+  options:["واحد","اتنين","تلاتة","خمسة","19"],
+  correct:4
+ },
+
+ {
+  title:"بيت أحلامنا 🏡",
+  text:"هنربي إيه في البيت بتاعنا؟",
+  options:["كلب","قطة","عصافير","كل الحيوانات"],
+  correct:3
+ }
+
+];
+
+let questionIndex=0;
+let answering=false;
+
+function showQuestion(){
+
+ answering=false;
+
+ const q=questions[questionIndex];
+
+ document.getElementById("questionNumber").textContent=
+ `QUESTION 0${questionIndex+1} / 06`;
+
+ document.getElementById("questionTitle").textContent=q.title;
+
+ document.getElementById("questionText").textContent=q.text;
+
+ document.getElementById("questionFeedback").textContent="";
+
+ const list=document.getElementById("optionList");
+
+ list.innerHTML="";
+
+ q.options.forEach((option,index)=>{
+
+  const btn=document.createElement("button");
+
+  btn.className="option";
+
+  btn.textContent=option;
+
+  btn.onclick=()=>chooseAnswer(index,btn);
+
+  list.appendChild(btn);
+
+ });
+
+ showScreen("questions");
+
+}
+
+function chooseAnswer(index,button){
+
+ if(answering) return;
+
+ const q=questions[questionIndex];
+
+ if(index===q.correct){
+
+  answering=true;
+
+  button.classList.add("correct");
+
+  document.getElementById("questionFeedback").textContent=
+  "شطورة يا روح قلبي! ❤️";
+
+  setTimeout(()=>{
+
+   questionIndex++;
+
+   if(questionIndex<questions.length){
+
+    showQuestion();
+
+   }else{
+
+    showScreen("videoScreen");
+
+   }
+
+  },1100);
+
+ }else{
+
+  button.classList.add("wrong");
+
+  document.getElementById("questionFeedback").textContent=
+  "لأ يا قلبي، فكري تاني 😘 حاولي مرة كمان";
+
+  setTimeout(()=>{
+   button.classList.remove("wrong");
+  },450);
+
+ }
+
+}
+
+
+// =======================================
+// 7. الفيديو
+// =======================================
+
+const video=document.getElementById("myVideo");
+
+video.addEventListener("ended",()=>{
+
+ showFinal();
+
+});
+
+
+// =======================================
+// 8. الرسالة الأخيرة
+// عدل الكلام من هنا
+// =======================================
+
+const finalMessage=`
+
+كل سنة وإنتِ طيبة يا روح قلبي ❤️
+
+النهارده يوم مش شبه أي يوم،
+لأن في اليوم ده اتولدت إنسانة بقت بالنسبالي
+أجمل وأغلى حاجة في الدنيا.
+
+يمكن أنا مش بعرف أعبّر عن كل اللي جوايا،
+ويمكن ساعات الكلام بيكون أقل بكتير
+من اللي حاسس بيه.
+
+بس عايزك تعرفي إن وجودك في حياتي
+فرق معايا بطريقة مش هعرف أوصفها.
+
+بحب ضحكتك،
+وبحب تفاصيلك،
+وبحب طريقتك،
+وبحب كل حاجة بتخليكي إنتِ.
+
+نفسي أشوفك دايماً مبسوطة،
+ونفسي أكون سبب في كل ضحكة حلوة على وشك.
+
+ونفسي الأيام اللي جاية تكون أحلى لينا،
+ونحقق أحلام كتير مع بعض،
+ونبني بيت مليان حب وضحك وذكريات.
+
+وعشان كده عملتلك الموقع ده،
+مش مجرد صور وأسئلة وفيديو،
+لكن حبيت أخلي فيه جزء صغير
+من الحكاية اللي نفسي تكمل.
+
+كل صورة فيها ذكرى،
+وكل سؤال وراه حكاية،
+وكل كلمة في الآخر طالعة من قلبي.
+
+أتمنى سنتك الجديدة تكون مليانة فرحة،
+وتحققي كل حاجة نفسك فيها،
+وتفضلي دايماً بنفس جمال روحك.
 
 كل سنة وإنتِ حبيبتي،
-وكل سنة وإنتِ أقرب إنسانة لقلبي.
+كل سنة وإنتِ أقرب لقلبي،
+وكل سنة وإنتِ أجمل صدفة وأحلى اختيار.
 
-بحبك ❤️
+بحبك يا روح قلبي ❤️
+
+وإن شاء الله اللي جاي أجمل،
+ونفضل نعمل ذكريات جديدة،
+ونرجع نبص عليها ونضحك ونقول:
+
+فاكرة الأيام دي؟ 🥹
+
+عيد ميلاد سعيد يا أجمل بنوتة في الدنيا.
+
+16 / 12 / 2026
+
+❤️❤️❤️
+
 `;
 
 function showFinal(){
 
-    document.getElementById("finalText").textContent =
-    finalMessage;
+ document.getElementById("finalText").textContent=
+ finalMessage;
 
-    showScreen("finalScreen");
+ showScreen("finalScreen");
+
+ const moving=document.getElementById("finalMovingText");
+
+ moving.style.animation="none";
+
+ void moving.offsetHeight;
+
+ moving.style.animation="credits 100s linear forwards";
+
+}
+
+function restartFinal(){
+
+ const moving=document.getElementById("finalMovingText");
+
+ moving.style.animation="none";
+
+ void moving.offsetHeight;
+
+ moving.style.animation="credits 100s linear forwards";
 
 }
 
 
-// ======================================
-// 7- التنقل بين الشاشات
-// ======================================
+// =======================================
+// 9. بدء التحقق من الوقت
+// =======================================
 
-function showScreen(id){
-
-    document.querySelectorAll(".screen")
-    .forEach(screen=>{
-
-        screen.classList.remove("active");
-
-    });
-
-    document.getElementById(id).classList.add("active");
-
-    window.scrollTo(0,0);
-
-}
-
-
-// تشغيل الموقع
 getWorldTime();
 
 </script>
