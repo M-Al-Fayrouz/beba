@@ -166,11 +166,12 @@ video{
     transition:.5s;
 }
 
+/* القلب السري */
 #secretHeart{
     cursor:pointer;
     user-select:none;
     -webkit-user-select:none;
-    touch-action:none;
+    touch-action:manipulation;
 }
 
 #secretBox{
@@ -207,8 +208,8 @@ video{
 
     <p>استني اللحظة اللي تستاهليها يا أجمل حاجة في حياتي ✨</p>
 
-    <!-- الفتح السري -->
     <div id="secretBox">
+
         <p>اكتبي الرمز السري 🔐</p>
 
         <input
@@ -223,6 +224,7 @@ video{
         </button>
 
         <p id="secretError"></p>
+
     </div>
 
 </section>
@@ -330,16 +332,14 @@ video{
 <script>
 
 // ======================================
-// 1. إعدادات الموعد والتحقق من الوقت
+// 1- الوقت العالمي
 // ======================================
 
-// موعد فتح الموقع بتوقيت القاهرة
 const UNLOCK_TIME =
 new Date("2026-12-16T00:00:00+02:00").getTime();
 
-let serverTimeOffset = null;
 let serverStart = null;
-let lastServerTime = null;
+let serverTime = null;
 
 async function getWorldTime(){
 
@@ -354,16 +354,14 @@ async function getWorldTime(){
 
         const data = await response.json();
 
-        const serverTime = new Date(data.dateTime).getTime();
+        const timestamp = new Date(data.dateTime).getTime();
 
-        if(!Number.isFinite(serverTime)){
+        if(!Number.isFinite(timestamp)){
             throw new Error("Invalid time");
         }
 
         serverStart = Date.now();
-        lastServerTime = serverTime;
-
-        serverTimeOffset = serverTime-serverStart;
+        serverTime = timestamp;
 
         checkTime();
 
@@ -378,9 +376,9 @@ async function getWorldTime(){
 
 function trustedNow(){
 
-    if(serverTimeOffset === null) return null;
+    if(serverStart === null) return null;
 
-    return lastServerTime+(Date.now()-serverStart);
+    return serverTime + (Date.now()-serverStart);
 
 }
 
@@ -400,18 +398,9 @@ function checkTime(){
     const remaining = UNLOCK_TIME-now;
 
     const days = Math.floor(remaining/86400000);
-
-    const hours = Math.floor(
-        (remaining%86400000)/3600000
-    );
-
-    const minutes = Math.floor(
-        (remaining%3600000)/60000
-    );
-
-    const seconds = Math.floor(
-        (remaining%60000)/1000
-    );
+    const hours = Math.floor((remaining%86400000)/3600000);
+    const minutes = Math.floor((remaining%3600000)/60000);
+    const seconds = Math.floor((remaining%60000)/1000);
 
     document.getElementById("timer").textContent =
     `${days} يوم | ${hours} ساعة | ${minutes} دقيقة | ${seconds} ثانية`;
@@ -422,22 +411,23 @@ function checkTime(){
 
 
 // ======================================
-// 2. الفتح السري بالضغط 7 ثوانٍ
+// 2- الفتح السري: الضغط 7 ثوانٍ
 // ======================================
 
-let pressTimer;
+let secretTimer = null;
 let secretOpened = false;
 
-const secretHeart =
-document.getElementById("secretHeart");
+const heart = document.getElementById("secretHeart");
 
-function startSecretPress(e){
+heart.addEventListener("pointerdown",function(e){
 
     e.preventDefault();
 
     if(secretOpened) return;
 
-    pressTimer = setTimeout(()=>{
+    clearTimeout(secretTimer);
+
+    secretTimer = setTimeout(function(){
 
         secretOpened = true;
 
@@ -448,38 +438,22 @@ function startSecretPress(e){
 
     },7000);
 
+});
+
+function stopSecretTimer(){
+
+    clearTimeout(secretTimer);
+
 }
 
-function cancelSecretPress(){
-
-    clearTimeout(pressTimer);
-
-}
-
-secretHeart.addEventListener(
-    "pointerdown",
-    startSecretPress
-);
-
-secretHeart.addEventListener(
-    "pointerup",
-    cancelSecretPress
-);
-
-secretHeart.addEventListener(
-    "pointerleave",
-    cancelSecretPress
-);
-
-secretHeart.addEventListener(
-    "pointercancel",
-    cancelSecretPress
-);
+heart.addEventListener("pointerup",stopSecretTimer);
+heart.addEventListener("pointercancel",stopSecretTimer);
+heart.addEventListener("pointerleave",stopSecretTimer);
 
 function unlockSecret(){
 
     const code =
-    document.getElementById("secretCode").value;
+    document.getElementById("secretCode").value.trim();
 
     if(code === "25209"){
 
@@ -488,7 +462,7 @@ function unlockSecret(){
     }else{
 
         document.getElementById("secretError").textContent =
-        "الرمز مش صحيح ❤️";
+        "الرمز غير صحيح ❤️";
 
     }
 
@@ -496,7 +470,7 @@ function unlockSecret(){
 
 
 // ======================================
-// 3. الأسئلة والأجوبة
+// 3- الأسئلة والأجوبة
 // ======================================
 
 const questions = [
@@ -585,7 +559,7 @@ function checkAnswer(){
 
 
 // ======================================
-// 4. الصور والذكريات
+// 4- الصور
 // ======================================
 
 const memories = [
@@ -653,11 +627,11 @@ function nextPhoto(){
 
 
 // ======================================
-// 5. الفيديو
+// 5- الفيديو
 // ======================================
 
 document.getElementById("myVideo")
-.addEventListener("ended",()=>{
+.addEventListener("ended",function(){
 
     showFinal();
 
@@ -665,7 +639,7 @@ document.getElementById("myVideo")
 
 
 // ======================================
-// 6. الرسالة الأخيرة
+// 6- الرسالة الأخيرة
 // ======================================
 
 const finalMessage = `
@@ -696,14 +670,16 @@ function showFinal(){
 
 
 // ======================================
-// 7. التنقل بين الشاشات
+// 7- التنقل بين الشاشات
 // ======================================
 
 function showScreen(id){
 
     document.querySelectorAll(".screen")
     .forEach(screen=>{
+
         screen.classList.remove("active");
+
     });
 
     document.getElementById(id).classList.add("active");
@@ -713,7 +689,7 @@ function showScreen(id){
 }
 
 
-// تشغيل التحقق من الوقت
+// تشغيل الموقع
 getWorldTime();
 
 </script>
