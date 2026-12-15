@@ -102,14 +102,14 @@ button{cursor:pointer}
  justify-content:center;
  flex-direction:column;
  text-align:center;
- padding:30px 18px;
- animation:screenIn .8s ease;
+ padding:28px 16px;
+ animation:screenIn .7s ease;
 }
 
 .screen.active{display:flex}
 
 @keyframes screenIn{
- from{opacity:0;transform:translateY(18px)}
+ from{opacity:0;transform:translateY(16px)}
  to{opacity:1;transform:translateY(0)}
 }
 
@@ -118,13 +118,13 @@ h1{
  font-size:clamp(27px,6vw,45px);
  font-weight:900;
  line-height:1.6;
- margin-bottom:12px;
+ margin-bottom:10px;
 }
 
 h2{
  color:#ffc4dd;
  font-size:clamp(21px,5vw,30px);
- margin-bottom:15px;
+ margin-bottom:14px;
 }
 
 p{
@@ -166,19 +166,13 @@ p{
  box-shadow:0 5px 30px #e54b9150;
  font-size:16px;
  font-weight:800;
- margin-top:22px;
+ margin-top:20px;
  transition:.3s;
 }
 
 .btn:hover{
  transform:translateY(-3px);
  box-shadow:0 8px 35px #e54b9180;
-}
-
-.btn.secondary{
- background:#ffffff12;
- border-color:#ffb0d066;
- box-shadow:none;
 }
 
 .btn:disabled{
@@ -189,7 +183,7 @@ p{
 
 .glass{
  width:min(100%,520px);
- padding:30px 22px;
+ padding:28px 20px;
  border:1px solid #ffb3d333;
  background:linear-gradient(145deg,#ffffff12,#ffffff05);
  backdrop-filter:blur(16px);
@@ -198,23 +192,23 @@ p{
 }
 
 .gallery{
- width:min(100%,760px);
+ width:min(100%,640px);
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
+ gap:10px;
  align-items:start;
- margin-top:22px;
+ margin-top:18px;
 }
 
 .photo-card{
  position:relative;
  width:100%;
  overflow:hidden;
- border-radius:19px;
+ border-radius:16px;
  border:1px solid #ffb1d344;
  background:#1c0d22;
  cursor:pointer;
- box-shadow:0 8px 25px #0005;
+ box-shadow:0 6px 20px #0005;
  line-height:0;
 }
 
@@ -236,7 +230,7 @@ p{
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:30px;
+ font-size:28px;
  color:white;
  text-shadow:0 2px 15px #000;
  background:#0003;
@@ -255,20 +249,20 @@ p{
  left:0;
  right:0;
  background:linear-gradient(transparent,#000b);
- padding:22px 8px 10px;
+ padding:18px 6px 8px;
  font-size:11px;
- line-height:1.4;
+ line-height:1.35;
  color:white;
 }
 
 .photo-card.revealed:after{display:none}
 
 .gallery-progress{
- width:min(300px,85%);
+ width:min(280px,85%);
  height:5px;
  background:#ffffff22;
  border-radius:20px;
- margin:18px auto 5px;
+ margin:14px auto 4px;
  overflow:hidden;
 }
 
@@ -376,58 +370,6 @@ p{
  font-size:14px;
 }
 
-.camera-frame{
- display:inline-block;
- width:fit-content;
- max-width:94vw;
- padding:6px;
- border-radius:22px;
- border:1px solid #ff9ecb66;
- background:linear-gradient(135deg,#ff78ae44,#9e5bc544);
- box-shadow:0 0 45px #e84d9133;
- margin-top:18px;
- overflow:hidden;
- line-height:0;
-}
-
-#cameraPreview,
-#capturedPhoto{
- display:block;
- width:auto;
- height:auto;
- max-width:88vw;
- max-height:58vh;
- border-radius:17px;
-}
-
-#cameraPreview{
- transform:scaleX(-1);
-}
-
-#capturedPhoto{
- display:none;
- transform:scaleX(-1);
-}
-
-.action-row{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- justify-content:center;
- margin-top:16px;
-}
-
-.action-row .btn{
- margin-top:0;
-}
-
-#cameraStatus{
- margin-top:12px;
- min-height:24px;
- color:#ffafd0;
- font-size:14px;
-}
-
 .video-frame{
  width:min(100%,850px);
  padding:8px;
@@ -491,8 +433,9 @@ footer{
 }
 
 @media(max-width:420px){
- .screen{padding:23px 14px}
- .glass{padding:25px 16px}
+ .screen{padding:22px 12px}
+ .glass{padding:24px 16px}
+ .gallery{gap:8px}
 }
 </style>
 </head>
@@ -502,11 +445,11 @@ footer{
 <div id="background"></div>
 <div id="particles"></div>
 
-<audio id="bgMusic" loop preload="auto"></audio>
+<audio id="bgMusic" loop preload="auto" autoplay></audio>
 
 <button class="music-btn" id="musicToggle" type="button">
  <span id="musicIcon">🎵</span>
- <span id="musicLabel">شغّلي الأغنية</span>
+ <span id="musicLabel">إيقاف الأغنية</span>
 </button>
 
 <section class="screen active" id="welcome">
@@ -517,11 +460,11 @@ footer{
 
  <div class="glass">
   <p>
-   النهارده مش مجرد عيد ميلاد...
+   النهارده مش مجرد عيد ميلاد
    <br>
-   النهارده يوم اتولدت فيه أجمل حكاية.
+   النهارده يوم اتولدت فيه أجمل حكاية
    <br>
-   وعشان اليوم ده مميز، عملتلك حاجة صغيرة من قلبي.
+   وعشان اليوم ده مميز عملتلك حاجة صغيرة من قلبي
   </p>
  </div>
 
@@ -533,9 +476,9 @@ footer{
 
 <section class="screen" id="gallery">
 
- <h1>ست ذكريات... وحكاية واحدة ❤️</h1>
+ <h1>ست ذكريات وحكاية واحدة ❤️</h1>
 
- <p>كل صورة مش هتتفتح وتبان غير لما تجاوبي على سؤالها الصح.</p>
+ <p>كل صورة مش هتتفتح وتبان غير لما تجاوبي على سؤالها الصح</p>
 
  <div class="gallery" id="galleryGrid">
 
@@ -577,8 +520,8 @@ footer{
 
  <p id="galleryCount" class="small">اكتشفتي 0 من 6 ذكريات</p>
 
- <button class="btn" id="galleryNext" type="button" onclick="goToCamera()" disabled>
-  نكمل للكاميرا 📸
+ <button class="btn" id="galleryNext" type="button" onclick="goToVideo()" disabled>
+  نكمل للفيديو ❤️
  </button>
 
 </section>
@@ -625,54 +568,25 @@ footer{
 
 </section>
 
-<section class="screen" id="cameraScreen">
-
- <div class="main-heart">📸</div>
-
- <h1>عايز أشوف ضحكتك دلوقتي</h1>
-
- <p>افتحي الكاميرا وخدي صورة ليكي في يومك ده.</p>
-
- <div class="camera-frame">
-  <video id="cameraPreview" autoplay playsinline muted></video>
-  <img id="capturedPhoto" alt="صورتك دلوقتي">
- </div>
-
- <canvas id="cameraCanvas" style="display:none;"></canvas>
-
- <div id="cameraStatus"></div>
-
- <div class="action-row">
-  <button class="btn" id="snapBtn" type="button" onclick="takeSnapshot()">صوّري دلوقتي 📸</button>
-  <button class="btn secondary" id="retakeBtn" type="button" onclick="retakeSnapshot()" style="display:none;">صوّري تاني</button>
-  <a class="btn secondary" id="downloadSnapBtn" download="birthday-moment.jpg" style="display:none;">احفظي الصورة</a>
- </div>
-
- <button class="btn" type="button" onclick="goToVideo()">
-  نكمل للفيديو ❤️
- </button>
-
-</section>
-
 <section class="screen" id="videoScreen">
 
  <div class="main-heart">🎬</div>
 
- <h1>وصلنا لآخر الحكاية...</h1>
+ <h1>وصلنا لآخر الحكاية</h1>
 
- <p>بس قبل ما أقولك آخر حاجة، عايزك تشوفي الفيديو ده للآخر.</p>
+ <p>بس قبل ما أقولك آخر حاجة عايزك تشوفي الفيديو ده للآخر</p>
 
  <div class="video-frame">
 
   <video id="myVideo" controls playsinline preload="none">
    <source src="video.mp4" type="video/mp4">
-   المتصفح لا يدعم تشغيل الفيديو.
+   المتصفح لا يدعم تشغيل الفيديو
   </video>
 
  </div>
 
  <p class="small" style="margin-top:15px">
-  خدي وقتك... الفيديو معمول مخصوص ليكي ❤️
+  خدي وقتك الفيديو معمول مخصوص ليكي ❤️
  </p>
 
  <button class="btn" type="button" onclick="showFinal()">
@@ -685,9 +599,9 @@ footer{
 
  <div class="final-heart">❤️</div>
 
- <h1>إلى روح قلبي...</h1>
+ <h1>إلى روح قلبي</h1>
 
- <p>فيه كلام كتير جوايا، يمكن المرة دي أعرف أقوله.</p>
+ <p>فيه كلام كتير جوايا يمكن المرة دي أعرف أقوله</p>
 
  <div class="final-stage">
 
@@ -741,29 +655,33 @@ let audioCandidateIdx = 0;
 let musicWantedByUser = true;
 let allAudioCandidatesFailed = false;
 
-function setAudioSource(idx){
- audioCandidateIdx = idx;
- allAudioCandidatesFailed = false;
- bgMusic.src = audioCandidates[audioCandidateIdx];
- bgMusic.load();
-}
-
-setAudioSource(0);
-
 function updateMusicUi(){
  if(!bgMusic.paused){
   musicIcon.textContent = "🔊";
-  musicLabel.textContent = "الأغنية شغالة";
+  musicLabel.textContent = "إيقاف الأغنية";
  }else{
   musicIcon.textContent = "🎵";
   musicLabel.textContent = "شغّلي الأغنية";
  }
 }
 
+function setAudioSource(idx){
+ audioCandidateIdx = idx;
+ allAudioCandidatesFailed = false;
+ bgMusic.src = audioCandidates[audioCandidateIdx];
+ bgMusic.load();
+ if(musicWantedByUser && !document.getElementById("videoScreen").classList.contains("active")){
+  bgMusic.play().then(updateMusicUi).catch(updateMusicUi);
+ }
+}
+
+setAudioSource(0);
+
 function playBackgroundMusic(){
  musicWantedByUser = true;
  if(!bgMusic.src){
   setAudioSource(0);
+  return;
  }
  try{
   const promise = bgMusic.play();
@@ -809,13 +727,10 @@ musicToggleBtn.addEventListener("click", function(e){
 bgMusic.addEventListener("error", ()=>{
  if(audioCandidateIdx + 1 < audioCandidates.length){
   setAudioSource(audioCandidateIdx + 1);
-  if(musicWantedByUser && !document.getElementById("videoScreen").classList.contains("active")){
-   bgMusic.play().catch(()=>{});
-  }
  }else{
   allAudioCandidatesFailed = true;
+  updateMusicUi();
  }
- updateMusicUi();
 });
 
 bgMusic.addEventListener("canplay", ()=>{
@@ -830,12 +745,21 @@ bgMusic.addEventListener("canplay", ()=>{
 bgMusic.addEventListener("play", updateMusicUi);
 bgMusic.addEventListener("pause", updateMusicUi);
 
-document.addEventListener("pointerdown", function unlockAudioOnce(e){
- if(e.target && e.target.closest("#musicToggle")) return;
- if(musicWantedByUser && bgMusic.paused && !allAudioCandidatesFailed && !document.getElementById("videoScreen").classList.contains("active")){
+window.addEventListener("DOMContentLoaded", ()=>{
+ if(musicWantedByUser){
   playBackgroundMusic();
  }
-}, { once: true });
+});
+
+function forceStartMusicOnInteraction(e){
+ if(e && e.target && e.target.closest("#musicToggle")) return;
+ if(musicWantedByUser && bgMusic.paused && !document.getElementById("videoScreen").classList.contains("active")){
+  playBackgroundMusic();
+ }
+}
+
+document.addEventListener("pointerdown", forceStartMusicOnInteraction, { passive: true });
+document.addEventListener("keydown", forceStartMusicOnInteraction, { passive: true });
 
 function showScreen(id){
  document.querySelectorAll(".screen").forEach(s=>{
@@ -854,38 +778,38 @@ function showScreen(id){
 
 const questions=[
  {
-  title:"فاكرة أول اعتراف؟ ❤️",
-  text:"إمتى أول مرة اعترفتلك بحبي؟",
+  title:"فاكرة أول اعتراف ❤️",
+  text:"إمتى أول مرة اعترفتلك بحبي",
   options:["13 / 8","14 / 8","15 / 8"],
   correct:0
  },
  {
   title:"اسم بنتنا المستقبلية 💗",
-  text:"هنسمي بنتنا إيه؟",
-  options:["مريم","روح","ملاكة"],
+  text:"هنسمي بنتنا إيه",
+  options:["مريم","روح","ملاك"],
   correct:1
  },
  {
-  title:"ليه بحبك؟ ❤️",
-  text:"بحبك عشان إنتِ...",
+  title:"ليه بحبك ❤️",
+  text:"بحبك عشان إنتِ",
   options:["حلوة","قمر","عسل","جميع ما سبق"],
   correct:3
  },
  {
   title:"اختبري ذاكرتك 😘",
-  text:"عيد ميلادي أنا إمتى؟",
+  text:"عيد ميلادي أنا إمتى",
   options:["2 / 5","5 / 2","15 / 5"],
   correct:0
  },
  {
   title:"سؤال عن مستقبلنا 🥹",
-  text:"هنجيب كام طفل؟",
+  text:"هنجيب كام طفل",
   options:["واحد","اتنين","تلاتة","خمسة","19"],
   correct:4
  },
  {
   title:"بيت أحلامنا 🏡",
-  text:"هنربي إيه في البيت بتاعنا؟",
+  text:"هنربي إيه في البيت بتاعنا",
   options:["كلب","قطة","عصافير","كل الحيوانات"],
   correct:3
  }
@@ -893,20 +817,20 @@ const questions=[
 
 const photoFiles=[
  "IMG_1774.jpg",
- "IMG_1775.PNG",
  "IMG_1776.jpg",
  "IMG_1777.jpg",
  "IMG_1778.JPG",
- "IMG_1779.JPG"
+ "IMG_1779.JPG",
+ "IMG_1781.jpg"
 ];
 
 const photoBaseNames=[
  "IMG_1774",
- "IMG_1775",
  "IMG_1776",
  "IMG_1777",
  "IMG_1778",
- "IMG_1779"
+ "IMG_1779",
+ "IMG_1781"
 ];
 
 const photoExtensions=[".jpg",".JPG",".jpeg",".JPEG",".png",".PNG",".webp",".WEBP"];
@@ -1006,7 +930,7 @@ function chooseAnswer(index,button){
   button.classList.add("correct");
 
   document.getElementById("questionFeedback").textContent=
-  "شطورة يا روح قلبي! الصورة فتحت ❤️";
+  "شطورة يا روح قلبي الصورة فتحت ❤️";
 
   if(!revealedPhotos.has(photoIdx)){
    revealedPhotos.add(photoIdx);
@@ -1034,7 +958,7 @@ function chooseAnswer(index,button){
   button.classList.add("wrong");
 
   document.getElementById("questionFeedback").textContent=
-  "لأ يا قلبي، فكري تاني 😘 الصورة لسه مقفولة";
+  "لأ يا قلبي فكري تاني 😘 الصورة لسه مقفولة";
 
   setTimeout(()=>{
    button.classList.remove("wrong");
@@ -1059,99 +983,9 @@ function closePhoto(){
  document.getElementById("photoModal").classList.remove("show");
 }
 
-const cameraPreview = document.getElementById("cameraPreview");
-const capturedPhoto = document.getElementById("capturedPhoto");
-const cameraCanvas = document.getElementById("cameraCanvas");
-const cameraStatus = document.getElementById("cameraStatus");
-const snapBtn = document.getElementById("snapBtn");
-const retakeBtn = document.getElementById("retakeBtn");
-const downloadSnapBtn = document.getElementById("downloadSnapBtn");
-
-let cameraStream = null;
-
-async function startCamera(){
- stopCamera();
- capturedPhoto.style.display = "none";
- cameraPreview.style.display = "block";
- snapBtn.style.display = "inline-block";
- retakeBtn.style.display = "none";
- downloadSnapBtn.style.display = "none";
-
- if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-  cameraStatus.textContent = "المتصفح ده مش بيدعم الكاميرا، تقدري تكملي للفيديو على طول ❤️";
-  return;
- }
-
- cameraStatus.textContent = "جاري فتح الكاميرا...";
-
- try{
-  cameraStream = await navigator.mediaDevices.getUserMedia({
-   video: { facingMode: "user" },
-   audio: false
-  });
-  cameraPreview.srcObject = cameraStream;
-  cameraStatus.textContent = "الكاميرا جاهزة... اضغطي صوّري دلوقتي 📸";
- }catch(err){
-  cameraStatus.textContent = "لو مقفول إذن الكاميرا تقدري تفتحيه من المتصفح أو تكملي للفيديو ❤️";
- }
-}
-
-function stopCamera(){
- if(cameraStream){
-  cameraStream.getTracks().forEach(track => track.stop());
-  cameraStream = null;
- }
- cameraPreview.srcObject = null;
-}
-
-function takeSnapshot(){
- if(!cameraStream || !cameraPreview.videoWidth){
-  cameraStatus.textContent = "استني ثانية لحد ما صورة الكاميرا تظهر ❤️";
-  return;
- }
-
- const w = cameraPreview.videoWidth;
- const h = cameraPreview.videoHeight;
- cameraCanvas.width = w;
- cameraCanvas.height = h;
-
- const ctx = cameraCanvas.getContext("2d");
- ctx.save();
- ctx.translate(w, 0);
- ctx.scale(-1, 1);
- ctx.drawImage(cameraPreview, 0, 0, w, h);
- ctx.restore();
-
- const dataUrl = cameraCanvas.toDataURL("image/jpeg", 0.92);
- capturedPhoto.src = dataUrl;
- capturedPhoto.style.display = "block";
- cameraPreview.style.display = "none";
-
- downloadSnapBtn.href = dataUrl;
- downloadSnapBtn.style.display = "inline-block";
- retakeBtn.style.display = "inline-block";
- snapBtn.style.display = "none";
- cameraStatus.textContent = "الله عليكي... أحلى لقطة ❤️";
-}
-
-function retakeSnapshot(){
- capturedPhoto.style.display = "none";
- cameraPreview.style.display = "block";
- downloadSnapBtn.style.display = "none";
- retakeBtn.style.display = "none";
- snapBtn.style.display = "inline-block";
- cameraStatus.textContent = "جاهزة للقطة جديدة 📸";
-}
-
-function goToCamera(){
+function goToVideo(){
  if(revealedPhotos.size!==6) return;
  closePhoto();
- showScreen("cameraScreen");
- startCamera();
-}
-
-function goToVideo(){
- stopCamera();
  showScreen("videoScreen");
 }
 
@@ -1169,50 +1003,49 @@ const finalMessage=`
 
 كل سنة وإنتِ طيبة يا روح قلبي ❤️
 
-النهارده يوم مش عادي خالص،
+النهارده مش يوم عادي خالص
 لأن في اليوم ده اتولدت إنسانة
-بقت بالنسبالي أحلى وأغلى حاجة في حياتي.
+بقت بالنسبة لي أحلى وأغلى إنسانة في حياتي
 
-أنا ساعات الكلام بيقف معايا،
-ومش بعرف أقول كل اللي جوايا بالظبط،
+أنا ساعات الكلام بيقف معايا
+ومش بعرف أقول كل اللي جوايا بالظبط
 بس حقيقي وجودك فرق معايا جامد
-من أول ما قربنا وبقينا لبعض.
+من أول ما قربنا وبقينا لبعض
 
-بحب ضحكتك،
-ومظهرك،
-وطريقتك،
-وبحب فيكي كل حاجة.
+بحب ضحكتك
+وبحب فيكي كل حاجة
+طريقتك
+وطفولتك معايا
+وكل تفصيلة حلوة بتطلع منك
 
-نفسي دايماً أشوفك فرحانة ومرتاحة،
-ونفسي أكون دايماً قريب منك ومفرحك.
+نفسي دايماً أشوفك فرحانة ومرتاحة
+ونفسي أكون دايماً قريب منك ومفرحك
 
-ونفسي الأيام الجاية تكون حلوة علينا،
-ونحقق حاجات كتير سوا.
+ونفسي الأيام الجاية تكون حلوة علينا
+ونحقق حاجات كتير سوا
 
-كل صورة فيها ذكريات،
-وكل سؤال وحكاية،
-وكل كلمة في الآخر طالعة من القلب.
+كل صورة فيها ذكريات
+وكل سؤال وحكاية
+وكل كلمة في الآخر طالعة من القلب
 
-أتمنى سنتك الجاية تكون مليانة فرحة،
-وتكون مليانة فرحة وتتحقق كل نفسك فيه،
-وتفضلي دايماً بنفس جمال روحك.
+أتمنى سنتك الجاية تكون مليانة فرحة
+وتحققي كل اللي نفسك فيه
+وتفضلي دايماً بنفس جمال روحك
 
-كل سنة وإنتِ حبيبتي،
-وكل سنة وإنتِ أقرب لقلبي.
+كل سنة وإنتِ حبيبتي
+وكل سنة وإنتِ أقرب لقلبي
 
 بحبك يا روح قلبي ❤️
 
-وإن شاء الله اللي جاي أجمل.
+وإن شاء الله اللي جاي أجمل
 
-عيد ميلاد سعيد يا أجمل بنوتة في الدنيا.
+عيد ميلاد سعيد يا أجمل بنوتة في الدنيا
 
 16 / 12 / 2026
 
 `;
 
 function showFinal(){
- stopCamera();
-
  document.getElementById("finalText").textContent=
  finalMessage;
 
