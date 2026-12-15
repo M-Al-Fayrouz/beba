@@ -67,7 +67,6 @@ button{cursor:pointer}
  100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
 }
 
-/* زر الأغنية العائم */
 .music-btn{
  position:fixed;
  top:16px;
@@ -197,8 +196,6 @@ p{
  box-shadow:0 20px 70px #0005,0 0 35px #e84d9110;
 }
 
-/* GALLERY - شبكة منظمة وكل مربع على مقاس صورته بدون عشوائية */
-
 .gallery{
  width:min(100%,760px);
  display:grid;
@@ -281,8 +278,6 @@ p{
  transition:.5s;
 }
 
-/* PHOTO MODAL - المربع/الإطار على قد الصورة بالظبط بدون سواد */
-
 #photoModal{
  position:fixed;
  inset:0;
@@ -324,8 +319,6 @@ p{
  margin-top:14px;
  max-width:90vw;
 }
-
-/* QUESTIONS */
 
 .question-number{
  color:#ff9fc7;
@@ -382,8 +375,6 @@ p{
  font-size:14px;
 }
 
-/* CAMERA */
-
 .camera-frame{
  display:inline-block;
  width:fit-content;
@@ -436,8 +427,6 @@ p{
  font-size:14px;
 }
 
-/* VIDEO */
-
 .video-frame{
  width:min(100%,850px);
  padding:8px;
@@ -456,53 +445,50 @@ video{
  background:#000;
 }
 
-/* FINAL */
-
-#finalScreen{
- overflow:hidden;
-}
+/* FINAL - الكلام يظهر فوراً ويتحرك بسلاسة */
 
 .final-stage{
  width:100%;
  max-width:750px;
- height:75vh;
+ height:72vh;
  overflow:hidden;
  position:relative;
- mask-image:linear-gradient(transparent,black 12%,black 85%,transparent);
- -webkit-mask-image:linear-gradient(transparent,black 12%,black 85%,transparent);
+ margin-top:14px;
+ mask-image:linear-gradient(transparent,black 10%,black 88%,transparent);
+ -webkit-mask-image:linear-gradient(transparent,black 10%,black 88%,transparent);
 }
 
 .final-moving-text{
- position:absolute;
- top:100%;
+ position:relative;
  width:100%;
- padding:20px 15px;
- animation:credits 100s linear forwards;
+ padding:12px 15px 40px;
+ transform:translateY(0);
+ animation:credits 42s linear forwards;
 }
 
 .final-moving-text p{
  font-family:'Amiri',serif;
  font-size:clamp(22px,5vw,30px);
- line-height:2.25;
+ line-height:2.15;
  color:#ffe0ed;
  white-space:pre-line;
 }
 
 @keyframes credits{
  from{transform:translateY(0)}
- to{transform:translateY(-120%)}
+ to{transform:translateY(-75%)}
 }
 
 .final-heart{
  font-size:65px;
  animation:heartbeat 1.2s infinite;
- margin-bottom:15px;
+ margin-bottom:10px;
 }
 
 footer{
  color:#d6a6bc;
  font-size:12px;
- margin-top:20px;
+ margin-top:16px;
 }
 
 @media(max-width:420px){
@@ -526,11 +512,6 @@ footer{
  <span id="musicLabel">شغّلي الأغنية</span>
 </button>
 
-
-<!-- =========================
-1. الترحيب
-========================= -->
-
 <section class="screen active" id="welcome">
 
  <div class="main-heart">💗</div>
@@ -552,11 +533,6 @@ footer{
  </button>
 
 </section>
-
-
-<!-- =========================
-2. معرض الصور
-========================= -->
 
 <section class="screen" id="gallery">
 
@@ -610,9 +586,6 @@ footer{
 
 </section>
 
-
-<!-- نافذة الصورة -->
-
 <div id="photoModal" onclick="if(event.target===this) closePhoto()">
 
  <div class="modal-content">
@@ -630,11 +603,6 @@ footer{
  </div>
 
 </div>
-
-
-<!-- =========================
-3. الأسئلة المرتبطة بالصور
-========================= -->
 
 <section class="screen" id="questions">
 
@@ -659,11 +627,6 @@ footer{
  </div>
 
 </section>
-
-
-<!-- =========================
-4. الكاميرا
-========================= -->
 
 <section class="screen" id="cameraScreen">
 
@@ -694,11 +657,6 @@ footer{
 
 </section>
 
-
-<!-- =========================
-5. الفيديو
-========================= -->
-
 <section class="screen" id="videoScreen">
 
  <div class="main-heart">🎬</div>
@@ -726,11 +684,6 @@ footer{
 
 </section>
 
-
-<!-- =========================
-6. النهاية
-========================= -->
-
 <section class="screen" id="finalScreen">
 
  <div class="final-heart">❤️</div>
@@ -757,12 +710,7 @@ footer{
 
 </section>
 
-
 <script>
-
-// =======================================
-// 1. قلوب متحركة
-// =======================================
 
 const particles = document.getElementById("particles");
 
@@ -782,24 +730,23 @@ for(let i=0;i<24;i++){
 
 }
 
-
-// =======================================
-// 2. الأغنية في الخلفية
-// =======================================
-
 const bgMusic = document.getElementById("bgMusic");
 const musicIcon = document.getElementById("musicIcon");
 const musicLabel = document.getElementById("musicLabel");
 let musicWantedByUser = true;
-let musicFileMissing = false;
+let musicUnavailable = false;
+
+function hasRealAudio(){
+ return !musicUnavailable && bgMusic.readyState >= 1 && (Number.isNaN(bgMusic.duration) || bgMusic.duration > 0);
+}
 
 function updateMusicUi(){
- if(musicFileMissing){
+ if(musicUnavailable){
   musicIcon.textContent = "⚠️";
-  musicLabel.textContent = "ملف song.mp3 ناقص";
+  musicLabel.textContent = "شيكي على song.mp3";
   return;
  }
- if(!bgMusic.paused){
+ if(!bgMusic.paused && hasRealAudio()){
   musicIcon.textContent = "🔊";
   musicLabel.textContent = "الأغنية شغالة";
  }else{
@@ -809,11 +756,18 @@ function updateMusicUi(){
 }
 
 function playBackgroundMusic(){
- if(musicFileMissing) return;
+ if(musicUnavailable) return;
  musicWantedByUser = true;
  const promise = bgMusic.play();
  if(promise && typeof promise.then === "function"){
-  promise.then(updateMusicUi).catch(updateMusicUi);
+  promise.then(()=>{
+   if(!hasRealAudio()){
+    musicUnavailable = true;
+   }
+   updateMusicUi();
+  }).catch(()=>{
+   updateMusicUi();
+  });
  }else{
   updateMusicUi();
  }
@@ -826,9 +780,9 @@ function pauseBackgroundMusic(keepPreference = true){
 }
 
 function toggleMusic(){
- if(musicFileMissing){
+ if(musicUnavailable){
+  musicUnavailable = false;
   bgMusic.load();
-  musicFileMissing = false;
  }
  if(bgMusic.paused){
   playBackgroundMusic();
@@ -838,14 +792,13 @@ function toggleMusic(){
 }
 
 bgMusic.addEventListener("error", ()=>{
- musicFileMissing = true;
+ musicUnavailable = true;
  updateMusicUi();
 });
 
-bgMusic.addEventListener("canplay", ()=>{
- musicFileMissing = false;
- if(musicWantedByUser && bgMusic.paused && document.getElementById("welcome").classList.contains("active") === false){
-  playBackgroundMusic();
+bgMusic.addEventListener("loadedmetadata", ()=>{
+ if(bgMusic.duration === 0){
+  musicUnavailable = true;
  }
  updateMusicUi();
 });
@@ -853,17 +806,11 @@ bgMusic.addEventListener("canplay", ()=>{
 bgMusic.addEventListener("play", updateMusicUi);
 bgMusic.addEventListener("pause", updateMusicUi);
 
-// تشغيل تلقائي عند أول لمسة أو نقرة في الصفحة
 document.addEventListener("pointerdown", function unlockAudioOnce(){
- if(musicWantedByUser && bgMusic.paused && !musicFileMissing && !document.getElementById("videoScreen").classList.contains("active")){
+ if(musicWantedByUser && bgMusic.paused && !musicUnavailable && !document.getElementById("videoScreen").classList.contains("active")){
   playBackgroundMusic();
  }
 }, { once: true });
-
-
-// =======================================
-// 3. إدارة الشاشات
-// =======================================
 
 function showScreen(id){
 
@@ -882,11 +829,6 @@ function showScreen(id){
  }
 
 }
-
-
-// =======================================
-// 4. الأسئلة المرتبطة بكل صورة (6 صور = 6 أسئلة)
-// =======================================
 
 const questions=[
 
@@ -1132,11 +1074,6 @@ function closePhoto(){
 
 }
 
-
-// =======================================
-// 5. الكاميرا
-// =======================================
-
 const cameraPreview = document.getElementById("cameraPreview");
 const capturedPhoto = document.getElementById("capturedPhoto");
 const cameraCanvas = document.getElementById("cameraCanvas");
@@ -1233,11 +1170,6 @@ function goToVideo(){
  showScreen("videoScreen");
 }
 
-
-// =======================================
-// 6. الفيديو
-// =======================================
-
 const video=document.getElementById("myVideo");
 
 video.addEventListener("play",()=>{
@@ -1249,11 +1181,6 @@ video.addEventListener("ended",()=>{
  showFinal();
 
 });
-
-
-// =======================================
-// 7. الرسالة الأخيرة
-// =======================================
 
 const finalMessage=`
 
@@ -1315,7 +1242,7 @@ function showFinal(){
 
  void moving.offsetHeight;
 
- moving.style.animation="credits 100s linear forwards";
+ moving.style.animation="credits 42s linear forwards";
 
 }
 
@@ -1327,7 +1254,7 @@ function restartFinal(){
 
  void moving.offsetHeight;
 
- moving.style.animation="credits 100s linear forwards";
+ moving.style.animation="credits 42s linear forwards";
 
 }
 
