@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -257,7 +256,7 @@ p{
  width:100%;
  height:100%;
  object-fit:cover;
- filter:blur(13px) brightness(.55);
+ filter:blur(15px) brightness(.5);
  transition:1s;
 }
 
@@ -276,6 +275,7 @@ p{
  text-shadow:0 2px 15px #000;
  background:#0002;
  pointer-events:none;
+ transition:opacity .4s ease;
 }
 
 .photo-card.revealed .photo-number{
@@ -283,7 +283,7 @@ p{
 }
 
 .photo-card:after{
- content:"اضغطي لاكتشاف الذكرى ❤️";
+ content:"جاوبي على السؤال لفتح الذكرى 🔒";
  position:absolute;
  bottom:0;
  left:0;
@@ -490,7 +490,7 @@ footer{
 <div id="particles"></div>
 
 <!-- =========================
-     1. شاشة البداية
+1. شاشة البداية
 ========================= -->
 
 <section class="screen active" id="waiting">
@@ -528,7 +528,7 @@ footer{
 
 
 <!-- =========================
-     2. الترحيب
+2. الترحيب
 ========================= -->
 
 <section class="screen" id="welcome">
@@ -555,43 +555,43 @@ footer{
 
 
 <!-- =========================
-     3. معرض الصور
+3. معرض الصور
 ========================= -->
 
 <section class="screen" id="gallery">
 
  <h1>ست ذكريات... وحكاية واحدة ❤️</h1>
 
- <p>كل صورة وراها ذكرى، افتحيهم واحدة واحدة.</p>
+ <p>كل صورة مش هتتفتح وتبان غير لما تجاوبي على سؤالها الصح.</p>
 
  <div class="gallery" id="galleryGrid">
 
-  <div class="photo-card" onclick="openPhoto(0)">
+  <div class="photo-card" onclick="handlePhotoClick(0)">
    <img src="images/1.jpg" alt="ذكرى 1">
    <div class="photo-number">01</div>
   </div>
 
-  <div class="photo-card" onclick="openPhoto(1)">
+  <div class="photo-card" onclick="handlePhotoClick(1)">
    <img src="images/2.jpg" alt="ذكرى 2">
    <div class="photo-number">02</div>
   </div>
 
-  <div class="photo-card" onclick="openPhoto(2)">
+  <div class="photo-card" onclick="handlePhotoClick(2)">
    <img src="images/3.jpg" alt="ذكرى 3">
    <div class="photo-number">03</div>
   </div>
 
-  <div class="photo-card" onclick="openPhoto(3)">
+  <div class="photo-card" onclick="handlePhotoClick(3)">
    <img src="images/4.jpg" alt="ذكرى 4">
    <div class="photo-number">04</div>
   </div>
 
-  <div class="photo-card" onclick="openPhoto(4)">
+  <div class="photo-card" onclick="handlePhotoClick(4)">
    <img src="images/5.jpg" alt="ذكرى 5">
    <div class="photo-number">05</div>
   </div>
 
-  <div class="photo-card" onclick="openPhoto(5)">
+  <div class="photo-card" onclick="handlePhotoClick(5)">
    <img src="images/6.jpg" alt="ذكرى 6">
    <div class="photo-number">06</div>
   </div>
@@ -604,8 +604,8 @@ footer{
 
  <p id="galleryCount" class="small">اكتشفتي 0 من 6 ذكريات</p>
 
- <button class="btn" id="galleryNext" onclick="goQuestions()" disabled>
-  نكمل حكايتنا ❤️
+ <button class="btn" id="galleryNext" onclick="goToVideo()" disabled>
+  نكمل للفيديو ❤️
  </button>
 
 </section>
@@ -633,7 +633,7 @@ footer{
 
 
 <!-- =========================
-     4. الأسئلة
+4. الأسئلة المرتبطة بالصور
 ========================= -->
 
 <section class="screen" id="questions">
@@ -652,13 +652,17 @@ footer{
 
   <div id="questionFeedback"></div>
 
+  <button class="btn" id="backToGalleryBtn" onclick="backToGalleryFromQuestion()">
+   رجوع للصور
+  </button>
+
  </div>
 
 </section>
 
 
 <!-- =========================
-     5. الفيديو
+5. الفيديو
 ========================= -->
 
 <section class="screen" id="videoScreen">
@@ -690,7 +694,7 @@ footer{
 
 
 <!-- =========================
-     6. النهاية
+6. النهاية
 ========================= -->
 
 <section class="screen" id="finalScreen">
@@ -942,95 +946,7 @@ function showScreen(id){
 
 
 // =======================================
-// 5. معرض الصور
-// =======================================
-
-const photoCaptions=[
-
- "أول ذكرى من حكايتنا ❤️",
- "تفصيلة صغيرة بس غالية عندي 💗",
- "كل صورة وليها إحساس مختلف",
- "أيام نفسي تفضل معانا للأبد",
- "ضحكتك أحلى حاجة في الصورة",
- "والأجمل لسه جاي إن شاء الله ❤️"
-
-];
-
-const revealedPhotos=new Set();
-
-function startGallery(){
-
- showScreen("gallery");
-
-}
-
-function openPhoto(index){
-
- if(revealedPhotos.has(index)){
-
-  showPhotoModal(index);
-  return;
-
- }
-
- revealedPhotos.add(index);
-
- const cards=document.querySelectorAll(".photo-card");
-
- cards[index].classList.add("revealed");
-
- document.getElementById("galleryCount").textContent=
- `اكتشفتي ${revealedPhotos.size} من 6 ذكريات`;
-
- document.getElementById("galleryBar").style.width=
- (revealedPhotos.size/6*100)+"%";
-
- if(revealedPhotos.size===6){
-
-  document.getElementById("galleryNext").disabled=false;
-
- }
-
- showPhotoModal(index);
-
-}
-
-function showPhotoModal(index){
-
- document.getElementById("modalImage").src=
- `images/${index+1}.jpg`;
-
- document.getElementById("modalCaption").textContent=
- photoCaptions[index];
-
- document.getElementById("modalNumber").textContent=
- `الذكرى ${index+1} من 6`;
-
- document.getElementById("photoModal").classList.add("show");
-
-}
-
-function closePhoto(){
-
- document.getElementById("photoModal").classList.remove("show");
-
-}
-
-function goQuestions(){
-
- if(revealedPhotos.size!==6) return;
-
- closePhoto();
-
- questionIndex=0;
-
- showQuestion();
-
-}
-
-
-// =======================================
-// 6. الأسئلة الستة
+// 5. الأسئلة المرتبطة بكل صورة (6 صور = 6 أسئلة)
 // =======================================
 
 const questions=[
@@ -1079,38 +995,63 @@ const questions=[
 
 ];
 
-let questionIndex=0;
+const photoCaptions=[
+
+ "أول ذكرى من حكايتنا ❤️",
+ "تفصيلة صغيرة بس غالية عندي 💗",
+ "كل صورة وليها إحساس مختلف",
+ "أيام نفسي تفضل معانا للأبد",
+ "ضحكتك أحلى حاجة في الصورة",
+ "والأجمل لسه جاي إن شاء الله ❤️"
+
+];
+
+const revealedPhotos=new Set();
+let activePhotoIndex=null;
 let answering=false;
 
-function showQuestion(){
+function startGallery(){
 
+ showScreen("gallery");
+
+}
+
+function handlePhotoClick(index){
+
+ if(revealedPhotos.has(index)){
+
+  showPhotoModal(index);
+  return;
+
+ }
+
+ openQuestionForPhoto(index);
+
+}
+
+function openQuestionForPhoto(index){
+
+ activePhotoIndex=index;
  answering=false;
 
- const q=questions[questionIndex];
+ const q=questions[index];
 
  document.getElementById("questionNumber").textContent=
- `QUESTION 0${questionIndex+1} / 06`;
+ `QUESTION 0${index+1} / 06 · صورة 0${index+1}`;
 
  document.getElementById("questionTitle").textContent=q.title;
-
  document.getElementById("questionText").textContent=q.text;
-
  document.getElementById("questionFeedback").textContent="";
 
  const list=document.getElementById("optionList");
-
  list.innerHTML="";
 
- q.options.forEach((option,index)=>{
+ q.options.forEach((option,optIndex)=>{
 
   const btn=document.createElement("button");
-
   btn.className="option";
-
   btn.textContent=option;
-
-  btn.onclick=()=>chooseAnswer(index,btn);
-
+  btn.onclick=()=>chooseAnswer(optIndex,btn);
   list.appendChild(btn);
 
  });
@@ -1119,43 +1060,64 @@ function showQuestion(){
 
 }
 
+function backToGalleryFromQuestion(){
+
+ activePhotoIndex=null;
+ answering=false;
+ showScreen("gallery");
+
+}
+
 function chooseAnswer(index,button){
 
- if(answering) return;
+ if(answering || activePhotoIndex===null) return;
 
- const q=questions[questionIndex];
+ const q=questions[activePhotoIndex];
+ const photoIdx=activePhotoIndex;
 
  if(index===q.correct){
 
   answering=true;
-
   button.classList.add("correct");
 
   document.getElementById("questionFeedback").textContent=
-  "شطورة يا روح قلبي! ❤️";
+  "شطورة يا روح قلبي! الصورة فتحت ❤️";
 
-  setTimeout(()=>{
+  if(!revealedPhotos.has(photoIdx)){
 
-   questionIndex++;
+   revealedPhotos.add(photoIdx);
 
-   if(questionIndex<questions.length){
+   const cards=document.querySelectorAll(".photo-card");
+   cards[photoIdx].classList.add("revealed");
 
-    showQuestion();
+   document.getElementById("galleryCount").textContent=
+   `اكتشفتي ${revealedPhotos.size} من 6 ذكريات`;
 
-   }else{
+   document.getElementById("galleryBar").style.width=
+   (revealedPhotos.size/6*100)+"%";
 
-    showScreen("videoScreen");
+   if(revealedPhotos.size===6){
+
+    document.getElementById("galleryNext").disabled=false;
 
    }
 
-  },1100);
+  }
+
+  setTimeout(()=>{
+
+   activePhotoIndex=null;
+   showScreen("gallery");
+   showPhotoModal(photoIdx);
+
+  },950);
 
  }else{
 
   button.classList.add("wrong");
 
   document.getElementById("questionFeedback").textContent=
-  "لأ يا قلبي، فكري تاني 😘 حاولي مرة كمان";
+  "لأ يا قلبي، فكري تاني 😘 الصورة لسه مقفولة";
 
   setTimeout(()=>{
    button.classList.remove("wrong");
@@ -1165,9 +1127,39 @@ function chooseAnswer(index,button){
 
 }
 
+function showPhotoModal(index){
+
+ document.getElementById("modalImage").src=
+ `images/${index+1}.jpg`;
+
+ document.getElementById("modalCaption").textContent=
+ photoCaptions[index];
+
+ document.getElementById("modalNumber").textContent=
+ `الذكرى ${index+1} من 6`;
+
+ document.getElementById("photoModal").classList.add("show");
+
+}
+
+function closePhoto(){
+
+ document.getElementById("photoModal").classList.remove("show");
+
+}
+
+function goToVideo(){
+
+ if(revealedPhotos.size!==6) return;
+
+ closePhoto();
+ showScreen("videoScreen");
+
+}
+
 
 // =======================================
-// 7. الفيديو
+// 6. الفيديو
 // =======================================
 
 const video=document.getElementById("myVideo");
@@ -1180,67 +1172,51 @@ video.addEventListener("ended",()=>{
 
 
 // =======================================
-// 8. الرسالة الأخيرة
-// عدل الكلام من هنا
+// 7. الرسالة الأخيرة
 // =======================================
 
 const finalMessage=`
 
 كل سنة وإنتِ طيبة يا روح قلبي ❤️
 
-النهارده يوم مش شبه أي يوم،
-لأن في اليوم ده اتولدت إنسانة بقت بالنسبالي
-أجمل وأغلى حاجة في الدنيا.
+النهارده يوم مش عادي خالص،
+لأن في اليوم ده اتولدت إنسانة
+بقت بالنسبالي أحلى وأغلى حاجة في حياتي.
 
-يمكن أنا مش بعرف أعبّر عن كل اللي جوايا،
-ويمكن ساعات الكلام بيكون أقل بكتير
-من اللي حاسس بيه.
-
-بس عايزك تعرفي إن وجودك في حياتي
-فرق معايا بطريقة مش هعرف أوصفها.
+أنا ساعات الكلام بيقف معايا،
+ومش بعرف أقول كل اللي جوايا بالظبط،
+بس حقيقي وجودك فرق معايا جامد
+من أول ما قربنا وبقينا لبعض.
 
 بحب ضحكتك،
-وبحب تفاصيلك،
-وبحب طريقتك،
-وبحب كل حاجة بتخليكي إنتِ.
+ومظهرك،
+وطريقتك،
+وبحب فيكي كل حاجة.
 
-نفسي أشوفك دايماً مبسوطة،
-ونفسي أكون سبب في كل ضحكة حلوة على وشك.
+نفسي دايماً أشوفك فرحانة ومرتاحة،
+ونفسي أكون دايماً قريب منك ومفرحك.
 
-ونفسي الأيام اللي جاية تكون أحلى لينا،
-ونحقق أحلام كتير مع بعض،
-ونبني بيت مليان حب وضحك وذكريات.
+ونفسي الأيام الجاية تكون حلوة علينا،
+ونحقق حاجات كتير سوا.
 
-وعشان كده عملتلك الموقع ده،
-مش مجرد صور وأسئلة وفيديو،
-لكن حبيت أخلي فيه جزء صغير
-من الحكاية اللي نفسي تكمل.
+كل صورة فيها ذكريات،
+وكل سؤال وحكاية،
+وكل كلمة في الآخر طالعة من القلب.
 
-كل صورة فيها ذكرى،
-وكل سؤال وراه حكاية،
-وكل كلمة في الآخر طالعة من قلبي.
-
-أتمنى سنتك الجديدة تكون مليانة فرحة،
-وتحققي كل حاجة نفسك فيها،
+أتمنى سنتك الجاية تكون مليانة فرحة،
+وتكون مليانة فرحة وتتحقق كل نفسك فيه،
 وتفضلي دايماً بنفس جمال روحك.
 
 كل سنة وإنتِ حبيبتي،
-كل سنة وإنتِ أقرب لقلبي،
-وكل سنة وإنتِ أجمل صدفة وأحلى اختيار.
+وكل سنة وإنتِ أقرب لقلبي.
 
 بحبك يا روح قلبي ❤️
 
-وإن شاء الله اللي جاي أجمل،
-ونفضل نعمل ذكريات جديدة،
-ونرجع نبص عليها ونضحك ونقول:
-
-فاكرة الأيام دي؟ 🥹
+وإن شاء الله اللي جاي أجمل.
 
 عيد ميلاد سعيد يا أجمل بنوتة في الدنيا.
 
 16 / 12 / 2026
-
-❤️❤️❤️
 
 `;
 
@@ -1275,7 +1251,7 @@ function restartFinal(){
 
 
 // =======================================
-// 9. بدء التحقق من الوقت
+// 8. بدء التحقق من الوقت
 // =======================================
 
 getWorldTime();
