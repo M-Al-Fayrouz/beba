@@ -197,99 +197,36 @@ p{
  box-shadow:0 20px 70px #0005,0 0 35px #e84d9110;
 }
 
-.counter{
- font-size:clamp(20px,5vw,30px);
- font-weight:800;
- color:#ffafd0;
- margin:20px 0;
- direction:rtl;
-}
-
-/* SECRET */
-
-#secretHeart{
- touch-action:none;
- cursor:pointer;
-}
-
-.hold-hint{
- font-size:12px;
- color:#b99aab;
- margin-top:15px;
-}
-
-#holdProgress{
- width:75px;
- height:4px;
- background:#ffffff25;
- margin:14px auto;
- border-radius:10px;
- overflow:hidden;
-}
-
-#holdBar{
- height:100%;
- width:0;
- background:#ff80b5;
- transition:width .1s linear;
-}
-
-#secretBox{
- display:none;
- margin:20px auto 0;
- max-width:300px;
-}
-
-.secret-input{
- width:100%;
- background:#ffffff0d;
- border:1px solid #ff9fc8;
- color:white;
- padding:15px;
- border-radius:15px;
- text-align:center;
- font-size:22px;
- letter-spacing:8px;
- outline:none;
-}
-
-#secretError{color:#ff80b5;margin-top:10px}
-
-/* GALLERY */
+/* GALLERY - كل صورة على مقاسها الطبيعي بدون قص أو سواد */
 
 .gallery{
- width:min(100%,700px);
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
+ width:min(100%,760px);
+ columns:2 260px;
+ column-gap:14px;
  margin-top:22px;
 }
 
 .photo-card{
  position:relative;
+ display:inline-block;
+ width:100%;
+ break-inside:avoid;
+ margin-bottom:14px;
  overflow:hidden;
  border-radius:19px;
  border:1px solid #ffb1d344;
- background:#321c32;
+ background:transparent;
  cursor:pointer;
  box-shadow:0 8px 25px #0005;
+ line-height:0;
 }
-
-.photo-card:nth-child(1),
-.photo-card:nth-child(4){height:240px}
-
-.photo-card:nth-child(2),
-.photo-card:nth-child(3){height:190px}
-
-.photo-card:nth-child(5),
-.photo-card:nth-child(6){height:220px}
 
 .photo-card img{
  width:100%;
- height:100%;
- object-fit:cover;
- filter:blur(15px) brightness(.5);
- transition:1s;
+ height:auto;
+ display:block;
+ filter:blur(16px) brightness(.55);
+ transition:filter .8s ease, transform .5s ease;
 }
 
 .photo-card.revealed img{
@@ -305,7 +242,7 @@ p{
  font-size:30px;
  color:white;
  text-shadow:0 2px 15px #000;
- background:#0002;
+ background:#0003;
  pointer-events:none;
  transition:opacity .4s ease;
 }
@@ -321,8 +258,9 @@ p{
  left:0;
  right:0;
  background:linear-gradient(transparent,#000b);
- padding:22px 5px 10px;
+ padding:22px 8px 10px;
  font-size:11px;
+ line-height:1.4;
  color:white;
 }
 
@@ -333,7 +271,7 @@ p{
  height:5px;
  background:#ffffff22;
  border-radius:20px;
- margin:20px auto 5px;
+ margin:12px auto 5px;
  overflow:hidden;
 }
 
@@ -344,37 +282,46 @@ p{
  transition:.5s;
 }
 
-/* PHOTO MODAL */
+/* PHOTO MODAL - يفتح على مقاس الصورة الأصلي بدون سواد */
 
 #photoModal{
  position:fixed;
  inset:0;
  z-index:20;
- background:#09050cee;
+ background:#09050ce6;
+ backdrop-filter:blur(10px);
  display:none;
  align-items:center;
  justify-content:center;
  padding:20px;
+ overflow-y:auto;
 }
 
 #photoModal.show{display:flex}
 
 .modal-content{
- width:min(100%,500px);
+ display:inline-flex;
+ flex-direction:column;
+ align-items:center;
+ max-width:92vw;
  text-align:center;
+ background:transparent;
 }
 
 #modalImage{
- width:100%;
- max-height:65vh;
- object-fit:contain;
- border-radius:20px;
- box-shadow:0 0 40px #f34e9155;
+ display:block;
+ width:auto;
+ height:auto;
+ max-width:90vw;
+ max-height:68vh;
+ border-radius:18px;
+ box-shadow:0 12px 45px #00000099, 0 0 30px #f34e9144;
+ background:transparent;
 }
 
 #modalCaption{
  color:#ffd0e4;
- margin-top:18px;
+ margin-top:16px;
 }
 
 /* QUESTIONS */
@@ -437,24 +384,27 @@ p{
 /* CAMERA */
 
 .camera-frame{
- width:min(100%,520px);
- padding:8px;
- border-radius:24px;
+ display:inline-block;
+ max-width:92vw;
+ padding:6px;
+ border-radius:22px;
  border:1px solid #ff9ecb66;
  background:linear-gradient(135deg,#ff78ae44,#9e5bc544);
  box-shadow:0 0 45px #e84d9133;
  margin-top:18px;
  overflow:hidden;
+ line-height:0;
 }
 
 #cameraPreview,
 #capturedPhoto{
- width:100%;
- max-height:58vh;
- object-fit:cover;
- border-radius:18px;
- background:#09050c;
  display:block;
+ width:auto;
+ height:auto;
+ max-width:88vw;
+ max-height:58vh;
+ border-radius:17px;
+ background:transparent;
 }
 
 #cameraPreview{
@@ -557,12 +507,6 @@ footer{
 @media(max-width:420px){
  .screen{padding:23px 14px}
  .glass{padding:25px 16px}
- .photo-card:nth-child(1),
- .photo-card:nth-child(4){height:210px}
- .photo-card:nth-child(2),
- .photo-card:nth-child(3){height:175px}
- .photo-card:nth-child(5),
- .photo-card:nth-child(6){height:190px}
 }
 </style>
 </head>
@@ -581,49 +525,12 @@ footer{
  <span id="musicLabel">شغّلي الأغنية</span>
 </button>
 
-<!-- =========================
-1. شاشة البداية
-========================= -->
-
-<section class="screen active" id="waiting">
-
- <div class="main-heart" id="secretHeart">❤️</div>
-
- <h1 class="glow">فيه حكاية مستنياكي...</h1>
-
- <p>حكاية صغيرة، بس كل تفصيلة فيها معمولة علشانك.</p>
-
- <div class="counter" id="timer">جارٍ التحقق من الوقت...</div>
-
- <p class="small">16 ديسمبر 2026 · يوم مميز لإنسانة مميزة</p>
-
- <div id="holdProgress">
-  <div id="holdBar"></div>
- </div>
-
- <p class="hold-hint">فيه سر صغير... اضغطي على القلب باستمرار 💗</p>
-
- <div id="secretBox">
-  <p>عرفتي توصلي للسر؟ اكتبي الرقم ❤️</p>
-  <input
-   class="secret-input"
-   id="secretCode"
-   type="password"
-   inputmode="numeric"
-   maxlength="5"
-   placeholder="•••••">
-  <button class="btn" onclick="unlockSecret()">افتحي المفاجأة</button>
-  <p id="secretError"></p>
- </div>
-
-</section>
-
 
 <!-- =========================
-2. الترحيب
+1. الترحيب (يفتح فوراً بدون انتظار وقت)
 ========================= -->
 
-<section class="screen" id="welcome">
+<section class="screen active" id="welcome">
 
  <div class="main-heart">💗</div>
 
@@ -647,7 +554,7 @@ footer{
 
 
 <!-- =========================
-3. معرض الصور
+2. معرض الصور
 ========================= -->
 
 <section class="screen" id="gallery">
@@ -705,7 +612,7 @@ footer{
 
 <!-- نافذة الصورة -->
 
-<div id="photoModal">
+<div id="photoModal" onclick="if(event.target===this) closePhoto()">
 
  <div class="modal-content">
 
@@ -725,7 +632,7 @@ footer{
 
 
 <!-- =========================
-4. الأسئلة المرتبطة بالصور
+3. الأسئلة المرتبطة بالصور
 ========================= -->
 
 <section class="screen" id="questions">
@@ -754,7 +661,7 @@ footer{
 
 
 <!-- =========================
-5. الكاميرا
+4. الكاميرا
 ========================= -->
 
 <section class="screen" id="cameraScreen">
@@ -788,7 +695,7 @@ footer{
 
 
 <!-- =========================
-6. الفيديو
+5. الفيديو
 ========================= -->
 
 <section class="screen" id="videoScreen">
@@ -820,7 +727,7 @@ footer{
 
 
 <!-- =========================
-7. النهاية
+6. النهاية
 ========================= -->
 
 <section class="screen" id="finalScreen">
@@ -923,187 +830,7 @@ bgMusic.addEventListener("pause", updateMusicUi);
 
 
 // =======================================
-// 3. الوقت العالمي
-// =======================================
-
-const UNLOCK_TIME =
-new Date("2026-12-16T00:00:00+02:00").getTime();
-
-let serverTime = null;
-let serverStart = null;
-let timeUnlocked = false;
-
-async function getWorldTime(){
-
- try{
-
-  const response=await fetch(
-   "https://timeapi.io/api/Time/current/zone?timeZone=Africa/Cairo",
-   {cache:"no-store"}
-  );
-
-  if(!response.ok) throw new Error();
-
-  const data=await response.json();
-
-  const timestamp=new Date(data.dateTime).getTime();
-
-  if(!Number.isFinite(timestamp)) throw new Error();
-
-  serverTime=timestamp;
-  serverStart=Date.now();
-
-  updateClock();
-
- }catch(e){
-
-  document.getElementById("timer").textContent=
-  "تعذر الاتصال بخدمة الوقت العالمي";
-
- }
-
-}
-
-function trustedNow(){
-
- if(serverTime===null) return null;
-
- return serverTime+(Date.now()-serverStart);
-
-}
-
-function updateClock(){
-
- const now=trustedNow();
-
- if(now===null) return;
-
- if(now>=UNLOCK_TIME){
-
-  timeUnlocked=true;
-  showScreen("welcome");
-  return;
-
- }
-
- const diff=UNLOCK_TIME-now;
-
- const days=Math.floor(diff/86400000);
- const hours=Math.floor(diff%86400000/3600000);
- const mins=Math.floor(diff%3600000/60000);
- const secs=Math.floor(diff%60000/1000);
-
- document.getElementById("timer").textContent=
- `${days} يوم · ${hours} ساعة · ${mins} دقيقة · ${secs} ثانية`;
-
- setTimeout(updateClock,1000);
-
-}
-
-
-// =======================================
-// 4. الفتح السري
-// =======================================
-
-const heartButton=document.getElementById("secretHeart");
-const holdBar=document.getElementById("holdBar");
-
-let holdTimer=null;
-let holdStart=null;
-let secretOpened=false;
-let holdAnimation=null;
-
-function startHold(e){
-
- e.preventDefault();
-
- if(secretOpened) return;
-
- clearTimeout(holdTimer);
-
- holdStart=Date.now();
-
- holdBar.style.width="0%";
-
- cancelAnimationFrame(holdAnimation);
-
- function animateHold(){
-
-  if(!holdStart || secretOpened) return;
-
-  const progress=Math.min((Date.now()-holdStart)/7000,1);
-
-  holdBar.style.width=(progress*100)+"%";
-
-  if(progress<1){
-   holdAnimation=requestAnimationFrame(animateHold);
-  }
-
- }
-
- animateHold();
-
- holdTimer=setTimeout(()=>{
-
-  secretOpened=true;
-
-  holdBar.style.width="100%";
-
-  document.getElementById("secretBox").style.display="block";
-
-  document.getElementById("secretCode").focus();
-
- },7000);
-
-}
-
-function stopHold(){
-
- clearTimeout(holdTimer);
-
- holdStart=null;
-
- cancelAnimationFrame(holdAnimation);
-
- if(!secretOpened){
-  holdBar.style.width="0%";
- }
-
-}
-
-heartButton.addEventListener("pointerdown",startHold);
-heartButton.addEventListener("pointerup",stopHold);
-heartButton.addEventListener("pointercancel",stopHold);
-heartButton.addEventListener("pointerleave",stopHold);
-
-function unlockSecret(){
-
- const code=document.getElementById("secretCode").value.trim();
-
- if(code==="25209"){
-
-  playBackgroundMusic();
-  showScreen("welcome");
-
- }else{
-
-  document.getElementById("secretError").textContent=
-  "الرمز مش صحيح، حاولي تاني ❤️";
-
- }
-
-}
-
-document.getElementById("secretCode")
-.addEventListener("keydown",function(e){
-
- if(e.key==="Enter") unlockSecret();
-
-});
-
-
-// =======================================
-// 5. إدارة الشاشات
+// 3. إدارة الشاشات
 // =======================================
 
 function showScreen(id){
@@ -1126,7 +853,7 @@ function showScreen(id){
 
 
 // =======================================
-// 6. الأسئلة المرتبطة بكل صورة (6 صور = 6 أسئلة)
+// 4. الأسئلة المرتبطة بكل صورة (6 صور = 6 أسئلة)
 // =======================================
 
 const questions=[
@@ -1375,7 +1102,7 @@ function closePhoto(){
 
 
 // =======================================
-// 7. الكاميرا
+// 5. الكاميرا
 // =======================================
 
 const cameraPreview = document.getElementById("cameraPreview");
@@ -1476,7 +1203,7 @@ function goToVideo(){
 
 
 // =======================================
-// 8. الفيديو
+// 6. الفيديو
 // =======================================
 
 const video=document.getElementById("myVideo");
@@ -1493,7 +1220,7 @@ video.addEventListener("ended",()=>{
 
 
 // =======================================
-// 9. الرسالة الأخيرة
+// 7. الرسالة الأخيرة
 // =======================================
 
 const finalMessage=`
@@ -1571,13 +1298,6 @@ function restartFinal(){
  moving.style.animation="credits 100s linear forwards";
 
 }
-
-
-// =======================================
-// 10. بدء التحقق من الوقت
-// =======================================
-
-getWorldTime();
 
 </script>
 
