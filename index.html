@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100711">
+<link rel="icon" href="data:,">
 <title>إلى روح قلبي ❤️</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -445,8 +446,6 @@ video{
  background:#000;
 }
 
-/* FINAL - الكلام يظهر فوراً ويتحرك بسلاسة */
-
 .final-stage{
  width:100%;
  max-width:750px;
@@ -503,11 +502,9 @@ footer{
 <div id="background"></div>
 <div id="particles"></div>
 
-<audio id="bgMusic" loop preload="auto">
- <source src="song.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
 
-<button class="music-btn" id="musicToggle" onclick="toggleMusic()" type="button">
+<button class="music-btn" id="musicToggle" type="button">
  <span id="musicIcon">🎵</span>
  <span id="musicLabel">شغّلي الأغنية</span>
 </button>
@@ -528,7 +525,7 @@ footer{
   </p>
  </div>
 
- <button class="btn" onclick="startGallery()">
+ <button class="btn" type="button" onclick="startGallery()">
   يلا نبدأ حكايتنا ❤️
  </button>
 
@@ -580,7 +577,7 @@ footer{
 
  <p id="galleryCount" class="small">اكتشفتي 0 من 6 ذكريات</p>
 
- <button class="btn" id="galleryNext" onclick="goToCamera()" disabled>
+ <button class="btn" id="galleryNext" type="button" onclick="goToCamera()" disabled>
   نكمل للكاميرا 📸
  </button>
 
@@ -596,7 +593,7 @@ footer{
 
   <p id="modalNumber"></p>
 
-  <button class="btn" onclick="closePhoto()">
+  <button class="btn" type="button" onclick="closePhoto()">
    رجوع للذكريات
   </button>
 
@@ -620,7 +617,7 @@ footer{
 
   <div id="questionFeedback"></div>
 
-  <button class="btn" id="backToGalleryBtn" onclick="backToGalleryFromQuestion()">
+  <button class="btn" id="backToGalleryBtn" type="button" onclick="backToGalleryFromQuestion()">
    رجوع للصور
   </button>
 
@@ -646,12 +643,12 @@ footer{
  <div id="cameraStatus"></div>
 
  <div class="action-row">
-  <button class="btn" id="snapBtn" onclick="takeSnapshot()">صوّري دلوقتي 📸</button>
-  <button class="btn secondary" id="retakeBtn" onclick="retakeSnapshot()" style="display:none;">صوّري تاني</button>
+  <button class="btn" id="snapBtn" type="button" onclick="takeSnapshot()">صوّري دلوقتي 📸</button>
+  <button class="btn secondary" id="retakeBtn" type="button" onclick="retakeSnapshot()" style="display:none;">صوّري تاني</button>
   <a class="btn secondary" id="downloadSnapBtn" download="birthday-moment.jpg" style="display:none;">احفظي الصورة</a>
  </div>
 
- <button class="btn" onclick="goToVideo()">
+ <button class="btn" type="button" onclick="goToVideo()">
   نكمل للفيديو ❤️
  </button>
 
@@ -667,7 +664,7 @@ footer{
 
  <div class="video-frame">
 
-  <video id="myVideo" controls playsinline preload="metadata">
+  <video id="myVideo" controls playsinline preload="none">
    <source src="video.mp4" type="video/mp4">
    المتصفح لا يدعم تشغيل الفيديو.
   </video>
@@ -678,7 +675,7 @@ footer{
   خدي وقتك... الفيديو معمول مخصوص ليكي ❤️
  </p>
 
- <button class="btn" onclick="showFinal()">
+ <button class="btn" type="button" onclick="showFinal()">
   افتحي رسالتي الأخيرة ❤️
  </button>
 
@@ -702,7 +699,7 @@ footer{
 
  </div>
 
- <button class="btn" onclick="restartFinal()">
+ <button class="btn" type="button" onclick="restartFinal()">
   اقري الرسالة من الأول ❤️
  </button>
 
@@ -711,26 +708,21 @@ footer{
 </section>
 
 <script>
-
 const particles = document.getElementById("particles");
 
 for(let i=0;i<24;i++){
-
  const heart = document.createElement("div");
-
  heart.className="particle";
  heart.textContent=["♡","♥","❤","✦"][i%4];
-
  heart.style.left=Math.random()*100+"%";
  heart.style.fontSize=(12+Math.random()*20)+"px";
  heart.style.animationDuration=(9+Math.random()*13)+"s";
  heart.style.animationDelay=(Math.random()*12)+"s";
-
  particles.appendChild(heart);
-
 }
 
 const bgMusic = document.getElementById("bgMusic");
+const musicToggleBtn = document.getElementById("musicToggle");
 const musicIcon = document.getElementById("musicIcon");
 const musicLabel = document.getElementById("musicLabel");
 let musicWantedByUser = true;
@@ -746,7 +738,7 @@ function updateMusicUi(){
   musicLabel.textContent = "شيكي على song.mp3";
   return;
  }
- if(!bgMusic.paused && hasRealAudio()){
+ if(!bgMusic.paused){
   musicIcon.textContent = "🔊";
   musicLabel.textContent = "الأغنية شغالة";
  }else{
@@ -758,24 +750,27 @@ function updateMusicUi(){
 function playBackgroundMusic(){
  if(musicUnavailable) return;
  musicWantedByUser = true;
- const promise = bgMusic.play();
- if(promise && typeof promise.then === "function"){
-  promise.then(()=>{
-   if(!hasRealAudio()){
-    musicUnavailable = true;
-   }
+ try{
+  const promise = bgMusic.play();
+  if(promise && typeof promise.then === "function"){
+   promise.then(()=>{
+    updateMusicUi();
+   }).catch(()=>{
+    updateMusicUi();
+   });
+  }else{
    updateMusicUi();
-  }).catch(()=>{
-   updateMusicUi();
-  });
- }else{
+  }
+ }catch(e){
   updateMusicUi();
  }
 }
 
 function pauseBackgroundMusic(keepPreference = true){
  if(!keepPreference) musicWantedByUser = false;
- bgMusic.pause();
+ try{
+  bgMusic.pause();
+ }catch(e){}
  updateMusicUi();
 }
 
@@ -790,6 +785,11 @@ function toggleMusic(){
   pauseBackgroundMusic(false);
  }
 }
+
+musicToggleBtn.addEventListener("click", function(e){
+ e.stopPropagation();
+ toggleMusic();
+});
 
 bgMusic.addEventListener("error", ()=>{
  musicUnavailable = true;
@@ -806,20 +806,19 @@ bgMusic.addEventListener("loadedmetadata", ()=>{
 bgMusic.addEventListener("play", updateMusicUi);
 bgMusic.addEventListener("pause", updateMusicUi);
 
-document.addEventListener("pointerdown", function unlockAudioOnce(){
+document.addEventListener("pointerdown", function unlockAudioOnce(e){
+ if(e.target && e.target.closest("#musicToggle")) return;
  if(musicWantedByUser && bgMusic.paused && !musicUnavailable && !document.getElementById("videoScreen").classList.contains("active")){
   playBackgroundMusic();
  }
 }, { once: true });
 
 function showScreen(id){
-
  document.querySelectorAll(".screen").forEach(s=>{
   s.classList.remove("active");
  });
 
  document.getElementById(id).classList.add("active");
-
  window.scrollTo(0,0);
 
  if(id === "videoScreen"){
@@ -827,53 +826,45 @@ function showScreen(id){
  }else if(musicWantedByUser && bgMusic.paused){
   playBackgroundMusic();
  }
-
 }
 
 const questions=[
-
  {
   title:"فاكرة أول اعتراف؟ ❤️",
   text:"إمتى أول مرة اعترفتلك بحبي؟",
   options:["13 / 8","14 / 8","15 / 8"],
   correct:0
  },
-
  {
   title:"اسم بنتنا المستقبلية 💗",
   text:"هنسمي بنتنا إيه؟",
   options:["مريم","روح","ملاكة"],
   correct:1
  },
-
  {
   title:"ليه بحبك؟ ❤️",
   text:"بحبك عشان إنتِ...",
   options:["حلوة","قمر","عسل","جميع ما سبق"],
   correct:3
  },
-
  {
   title:"اختبري ذاكرتك 😘",
   text:"عيد ميلادي أنا إمتى؟",
   options:["2 / 5","5 / 2","15 / 5"],
   correct:0
  },
-
  {
   title:"سؤال عن مستقبلنا 🥹",
   text:"هنجيب كام طفل؟",
   options:["واحد","اتنين","تلاتة","خمسة","19"],
   correct:4
  },
-
  {
   title:"بيت أحلامنا 🏡",
   text:"هنربي إيه في البيت بتاعنا؟",
   options:["كلب","قطة","عصافير","كل الحيوانات"],
   correct:3
  }
-
 ];
 
 const photoFiles=[
@@ -921,14 +912,12 @@ document.querySelectorAll(".gallery-img").forEach((imgEl, idx)=>{
 });
 
 const photoCaptions=[
-
  "أول ذكرى من حكايتنا ❤️",
  "تفصيلة صغيرة بس غالية عندي 💗",
  "كل صورة وليها إحساس مختلف",
  "أيام نفسي تفضل معانا للأبد",
  "ضحكتك أحلى حاجة في الصورة",
  "والأجمل لسه جاي إن شاء الله ❤️"
-
 ];
 
 const revealedPhotos=new Set();
@@ -936,27 +925,19 @@ let activePhotoIndex=null;
 let answering=false;
 
 function startGallery(){
-
  playBackgroundMusic();
  showScreen("gallery");
-
 }
 
 function handlePhotoClick(index){
-
  if(revealedPhotos.has(index)){
-
   showPhotoModal(index);
   return;
-
  }
-
  openQuestionForPhoto(index);
-
 }
 
 function openQuestionForPhoto(index){
-
  activePhotoIndex=index;
  answering=false;
 
@@ -973,36 +954,30 @@ function openQuestionForPhoto(index){
  list.innerHTML="";
 
  q.options.forEach((option,optIndex)=>{
-
   const btn=document.createElement("button");
+  btn.type="button";
   btn.className="option";
   btn.textContent=option;
   btn.onclick=()=>chooseAnswer(optIndex,btn);
   list.appendChild(btn);
-
  });
 
  showScreen("questions");
-
 }
 
 function backToGalleryFromQuestion(){
-
  activePhotoIndex=null;
  answering=false;
  showScreen("gallery");
-
 }
 
 function chooseAnswer(index,button){
-
  if(answering || activePhotoIndex===null) return;
 
  const q=questions[activePhotoIndex];
  const photoIdx=activePhotoIndex;
 
  if(index===q.correct){
-
   answering=true;
   button.classList.add("correct");
 
@@ -1010,7 +985,6 @@ function chooseAnswer(index,button){
   "شطورة يا روح قلبي! الصورة فتحت ❤️";
 
   if(!revealedPhotos.has(photoIdx)){
-
    revealedPhotos.add(photoIdx);
 
    const cards=document.querySelectorAll(".photo-card");
@@ -1023,23 +997,16 @@ function chooseAnswer(index,button){
    (revealedPhotos.size/6*100)+"%";
 
    if(revealedPhotos.size===6){
-
     document.getElementById("galleryNext").disabled=false;
-
    }
-
   }
 
   setTimeout(()=>{
-
    activePhotoIndex=null;
    showScreen("gallery");
    showPhotoModal(photoIdx);
-
   },950);
-
  }else{
-
   button.classList.add("wrong");
 
   document.getElementById("questionFeedback").textContent=
@@ -1048,13 +1015,10 @@ function chooseAnswer(index,button){
   setTimeout(()=>{
    button.classList.remove("wrong");
   },450);
-
  }
-
 }
 
 function showPhotoModal(index){
-
  const modalImg = document.getElementById("modalImage");
  setImageWithFallback(modalImg, index, photoFiles[index]);
 
@@ -1065,13 +1029,10 @@ function showPhotoModal(index){
  `الذكرى ${index+1} من 6`;
 
  document.getElementById("photoModal").classList.add("show");
-
 }
 
 function closePhoto(){
-
  document.getElementById("photoModal").classList.remove("show");
-
 }
 
 const cameraPreview = document.getElementById("cameraPreview");
@@ -1177,9 +1138,7 @@ video.addEventListener("play",()=>{
 });
 
 video.addEventListener("ended",()=>{
-
  showFinal();
-
 });
 
 const finalMessage=`
@@ -1228,7 +1187,6 @@ const finalMessage=`
 `;
 
 function showFinal(){
-
  stopCamera();
 
  document.getElementById("finalText").textContent=
@@ -1237,27 +1195,17 @@ function showFinal(){
  showScreen("finalScreen");
 
  const moving=document.getElementById("finalMovingText");
-
  moving.style.animation="none";
-
  void moving.offsetHeight;
-
  moving.style.animation="credits 42s linear forwards";
-
 }
 
 function restartFinal(){
-
  const moving=document.getElementById("finalMovingText");
-
  moving.style.animation="none";
-
  void moving.offsetHeight;
-
  moving.style.animation="credits 42s linear forwards";
-
 }
-
 </script>
 
 </body>
