@@ -67,6 +67,32 @@ button{cursor:pointer}
  100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
 }
 
+/* زر الأغنية العائم */
+.music-btn{
+ position:fixed;
+ top:16px;
+ left:16px;
+ z-index:30;
+ border:1px solid #ffb0d077;
+ background:#1b0b20cc;
+ backdrop-filter:blur(10px);
+ color:#ffe4f0;
+ padding:9px 15px;
+ border-radius:999px;
+ font-size:13px;
+ font-weight:700;
+ display:flex;
+ align-items:center;
+ gap:6px;
+ box-shadow:0 6px 24px #0006;
+ transition:.25s;
+}
+
+.music-btn:hover{
+ border-color:#ff80b5;
+ transform:translateY(-2px);
+}
+
 .screen{
  position:relative;
  z-index:2;
@@ -147,6 +173,12 @@ p{
 .btn:hover{
  transform:translateY(-3px);
  box-shadow:0 8px 35px #e54b9180;
+}
+
+.btn.secondary{
+ background:#ffffff12;
+ border-color:#ffb0d066;
+ box-shadow:none;
 }
 
 .btn:disabled{
@@ -402,6 +434,57 @@ p{
  font-size:14px;
 }
 
+/* CAMERA */
+
+.camera-frame{
+ width:min(100%,520px);
+ padding:8px;
+ border-radius:24px;
+ border:1px solid #ff9ecb66;
+ background:linear-gradient(135deg,#ff78ae44,#9e5bc544);
+ box-shadow:0 0 45px #e84d9133;
+ margin-top:18px;
+ overflow:hidden;
+}
+
+#cameraPreview,
+#capturedPhoto{
+ width:100%;
+ max-height:58vh;
+ object-fit:cover;
+ border-radius:18px;
+ background:#09050c;
+ display:block;
+}
+
+#cameraPreview{
+ transform:scaleX(-1);
+}
+
+#capturedPhoto{
+ display:none;
+ transform:scaleX(-1);
+}
+
+.action-row{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ justify-content:center;
+ margin-top:16px;
+}
+
+.action-row .btn{
+ margin-top:0;
+}
+
+#cameraStatus{
+ margin-top:12px;
+ min-height:24px;
+ color:#ffafd0;
+ font-size:14px;
+}
+
 /* VIDEO */
 
 .video-frame{
@@ -488,6 +571,16 @@ footer{
 
 <div id="background"></div>
 <div id="particles"></div>
+
+<!-- أغنية الخلفية (غيّر song.mp3 لاسم ملف الأغنية عندك) -->
+<audio id="bgMusic" loop preload="auto">
+ <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicToggle" onclick="toggleMusic()" type="button">
+ <span id="musicIcon">🎵</span>
+ <span id="musicLabel">شغّلي الأغنية</span>
+</button>
 
 <!-- =========================
 1. شاشة البداية
@@ -604,8 +697,8 @@ footer{
 
  <p id="galleryCount" class="small">اكتشفتي 0 من 6 ذكريات</p>
 
- <button class="btn" id="galleryNext" onclick="goToVideo()" disabled>
-  نكمل للفيديو ❤️
+ <button class="btn" id="galleryNext" onclick="goToCamera()" disabled>
+  نكمل للكاميرا 📸
  </button>
 
 </section>
@@ -662,7 +755,41 @@ footer{
 
 
 <!-- =========================
-5. الفيديو
+5. الكاميرا
+========================= -->
+
+<section class="screen" id="cameraScreen">
+
+ <div class="main-heart">📸</div>
+
+ <h1>عايز أشوف ضحكتك دلوقتي</h1>
+
+ <p>افتحي الكاميرا وخدي صورة ليكي في يومك ده.</p>
+
+ <div class="camera-frame">
+  <video id="cameraPreview" autoplay playsinline muted></video>
+  <img id="capturedPhoto" alt="صورتك دلوقتي">
+ </div>
+
+ <canvas id="cameraCanvas" style="display:none;"></canvas>
+
+ <div id="cameraStatus"></div>
+
+ <div class="action-row">
+  <button class="btn" id="snapBtn" onclick="takeSnapshot()">صوّري دلوقتي 📸</button>
+  <button class="btn secondary" id="retakeBtn" onclick="retakeSnapshot()" style="display:none;">صوّري تاني</button>
+  <a class="btn secondary" id="downloadSnapBtn" download="birthday-moment.jpg" style="display:none;">احفظي الصورة</a>
+ </div>
+
+ <button class="btn" onclick="goToVideo()">
+  نكمل للفيديو ❤️
+ </button>
+
+</section>
+
+
+<!-- =========================
+6. الفيديو
 ========================= -->
 
 <section class="screen" id="videoScreen">
@@ -694,7 +821,7 @@ footer{
 
 
 <!-- =========================
-6. النهاية
+7. النهاية
 ========================= -->
 
 <section class="screen" id="finalScreen">
@@ -750,7 +877,54 @@ for(let i=0;i<24;i++){
 
 
 // =======================================
-// 2. الوقت العالمي
+// 2. الأغنية في الخلفية
+// =======================================
+
+const bgMusic = document.getElementById("bgMusic");
+const musicIcon = document.getElementById("musicIcon");
+const musicLabel = document.getElementById("musicLabel");
+let musicWantedByUser = false;
+
+function updateMusicUi(){
+ if(!bgMusic.paused){
+  musicIcon.textContent = "🔊";
+  musicLabel.textContent = "الأغنية شغالة";
+ }else{
+  musicIcon.textContent = "🎵";
+  musicLabel.textContent = "شغّلي الأغنية";
+ }
+}
+
+function playBackgroundMusic(){
+ musicWantedByUser = true;
+ const promise = bgMusic.play();
+ if(promise && typeof promise.then === "function"){
+  promise.then(updateMusicUi).catch(updateMusicUi);
+ }else{
+  updateMusicUi();
+ }
+}
+
+function pauseBackgroundMusic(keepPreference = true){
+ if(!keepPreference) musicWantedByUser = false;
+ bgMusic.pause();
+ updateMusicUi();
+}
+
+function toggleMusic(){
+ if(bgMusic.paused){
+  playBackgroundMusic();
+ }else{
+  pauseBackgroundMusic(false);
+ }
+}
+
+bgMusic.addEventListener("play", updateMusicUi);
+bgMusic.addEventListener("pause", updateMusicUi);
+
+
+// =======================================
+// 3. الوقت العالمي
 // =======================================
 
 const UNLOCK_TIME =
@@ -829,7 +1003,7 @@ function updateClock(){
 
 
 // =======================================
-// 3. الفتح السري
+// 4. الفتح السري
 // =======================================
 
 const heartButton=document.getElementById("secretHeart");
@@ -909,6 +1083,7 @@ function unlockSecret(){
 
  if(code==="25209"){
 
+  playBackgroundMusic();
   showScreen("welcome");
 
  }else{
@@ -929,7 +1104,7 @@ document.getElementById("secretCode")
 
 
 // =======================================
-// 4. إدارة الشاشات
+// 5. إدارة الشاشات
 // =======================================
 
 function showScreen(id){
@@ -942,11 +1117,17 @@ function showScreen(id){
 
  window.scrollTo(0,0);
 
+ if(id === "videoScreen"){
+  pauseBackgroundMusic(true);
+ }else if(musicWantedByUser && bgMusic.paused){
+  playBackgroundMusic();
+ }
+
 }
 
 
 // =======================================
-// 5. الأسئلة المرتبطة بكل صورة (6 صور = 6 أسئلة)
+// 6. الأسئلة المرتبطة بكل صورة (6 صور = 6 أسئلة)
 // =======================================
 
 const questions=[
@@ -1012,6 +1193,7 @@ let answering=false;
 
 function startGallery(){
 
+ playBackgroundMusic();
  showScreen("gallery");
 
 }
@@ -1148,21 +1330,117 @@ function closePhoto(){
 
 }
 
-function goToVideo(){
 
+// =======================================
+// 7. الكاميرا
+// =======================================
+
+const cameraPreview = document.getElementById("cameraPreview");
+const capturedPhoto = document.getElementById("capturedPhoto");
+const cameraCanvas = document.getElementById("cameraCanvas");
+const cameraStatus = document.getElementById("cameraStatus");
+const snapBtn = document.getElementById("snapBtn");
+const retakeBtn = document.getElementById("retakeBtn");
+const downloadSnapBtn = document.getElementById("downloadSnapBtn");
+
+let cameraStream = null;
+
+async function startCamera(){
+ stopCamera();
+ capturedPhoto.style.display = "none";
+ cameraPreview.style.display = "block";
+ snapBtn.style.display = "inline-block";
+ retakeBtn.style.display = "none";
+ downloadSnapBtn.style.display = "none";
+
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+  cameraStatus.textContent = "المتصفح ده مش بيدعم الكاميرا، تقدري تكملي للفيديو على طول ❤️";
+  return;
+ }
+
+ cameraStatus.textContent = "جاري فتح الكاميرا...";
+
+ try{
+  cameraStream = await navigator.mediaDevices.getUserMedia({
+   video: { facingMode: "user" },
+   audio: false
+  });
+  cameraPreview.srcObject = cameraStream;
+  cameraStatus.textContent = "الكاميرا جاهزة... اضغطي صوّري دلوقتي 📸";
+ }catch(err){
+  cameraStatus.textContent = "لو مقفول إذن الكاميرا تقدري تفتحيه من المتصفح أو تكملي للفيديو ❤️";
+ }
+}
+
+function stopCamera(){
+ if(cameraStream){
+  cameraStream.getTracks().forEach(track => track.stop());
+  cameraStream = null;
+ }
+ cameraPreview.srcObject = null;
+}
+
+function takeSnapshot(){
+ if(!cameraStream || !cameraPreview.videoWidth){
+  cameraStatus.textContent = "استني ثانية لحد ما صورة الكاميرا تظهر ❤️";
+  return;
+ }
+
+ const w = cameraPreview.videoWidth;
+ const h = cameraPreview.videoHeight;
+ cameraCanvas.width = w;
+ cameraCanvas.height = h;
+
+ const ctx = cameraCanvas.getContext("2d");
+ ctx.save();
+ ctx.translate(w, 0);
+ ctx.scale(-1, 1);
+ ctx.drawImage(cameraPreview, 0, 0, w, h);
+ ctx.restore();
+
+ const dataUrl = cameraCanvas.toDataURL("image/jpeg", 0.92);
+ capturedPhoto.src = dataUrl;
+ capturedPhoto.style.display = "block";
+ cameraPreview.style.display = "none";
+
+ downloadSnapBtn.href = dataUrl;
+ downloadSnapBtn.style.display = "inline-block";
+ retakeBtn.style.display = "inline-block";
+ snapBtn.style.display = "none";
+ cameraStatus.textContent = "الله عليكي... أحلى لقطة ❤️";
+}
+
+function retakeSnapshot(){
+ capturedPhoto.style.display = "none";
+ cameraPreview.style.display = "block";
+ downloadSnapBtn.style.display = "none";
+ retakeBtn.style.display = "none";
+ snapBtn.style.display = "inline-block";
+ cameraStatus.textContent = "جاهزة للقطة جديدة 📸";
+}
+
+function goToCamera(){
  if(revealedPhotos.size!==6) return;
-
  closePhoto();
- showScreen("videoScreen");
+ showScreen("cameraScreen");
+ startCamera();
+}
 
+function goToVideo(){
+ stopCamera();
+ showScreen("videoScreen");
 }
 
 
 // =======================================
-// 6. الفيديو
+// 8. الفيديو
 // =======================================
 
 const video=document.getElementById("myVideo");
+
+video.addEventListener("play",()=>{
+ pauseBackgroundMusic(true);
+});
 
 video.addEventListener("ended",()=>{
 
@@ -1172,7 +1450,7 @@ video.addEventListener("ended",()=>{
 
 
 // =======================================
-// 7. الرسالة الأخيرة
+// 9. الرسالة الأخيرة
 // =======================================
 
 const finalMessage=`
@@ -1222,6 +1500,8 @@ const finalMessage=`
 
 function showFinal(){
 
+ stopCamera();
+
  document.getElementById("finalText").textContent=
  finalMessage;
 
@@ -1251,7 +1531,7 @@ function restartFinal(){
 
 
 // =======================================
-// 8. بدء التحقق من الوقت
+// 10. بدء التحقق من الوقت
 // =======================================
 
 getWorldTime();
