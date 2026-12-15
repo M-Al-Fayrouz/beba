@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#100711">
 <link rel="icon" href="data:,">
 <title>إلى روح قلبي ❤️</title>
@@ -20,14 +20,13 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 
-html{scroll-behavior:smooth}
-
-body{
+html,body{
  background:var(--dark);
  color:white;
  font-family:'Cairo',sans-serif;
  min-height:100vh;
  overflow-x:hidden;
+ touch-action:pan-y;
 }
 
 button,input{font-family:inherit}
@@ -102,7 +101,7 @@ button{cursor:pointer}
  justify-content:center;
  flex-direction:column;
  text-align:center;
- padding:28px 16px;
+ padding:24px 16px;
  animation:screenIn .7s ease;
 }
 
@@ -115,10 +114,10 @@ button{cursor:pointer}
 
 h1{
  color:#ffb3d2;
- font-size:clamp(27px,6vw,45px);
+ font-size:clamp(26px,5.5vw,42px);
  font-weight:900;
- line-height:1.6;
- margin-bottom:10px;
+ line-height:1.5;
+ margin-bottom:8px;
 }
 
 h2{
@@ -129,7 +128,7 @@ h2{
 
 p{
  color:#f6dce9;
- line-height:2;
+ line-height:1.9;
  font-size:16px;
 }
 
@@ -139,7 +138,7 @@ p{
 }
 
 .main-heart{
- font-size:95px;
+ font-size:80px;
  display:inline-block;
  filter:drop-shadow(0 0 25px #ff4d9c);
  animation:heartbeat 1.25s infinite;
@@ -151,10 +150,6 @@ p{
  15%{transform:scale(1.16)}
  30%{transform:scale(1)}
  45%{transform:scale(1.12)}
-}
-
-.glow{
- text-shadow:0 0 25px #ff68a5;
 }
 
 .btn{
@@ -175,12 +170,6 @@ p{
  box-shadow:0 8px 35px #e54b9180;
 }
 
-.btn:disabled{
- opacity:.4;
- cursor:not-allowed;
- transform:none;
-}
-
 .glass{
  width:min(100%,520px);
  padding:28px 20px;
@@ -190,8 +179,6 @@ p{
  border-radius:27px;
  box-shadow:0 20px 70px #0005,0 0 35px #e84d9110;
 }
-
-/* GALLERY - توزيع متناسق وملموم وقريب من بعض */
 
 .gallery{
  width:min(100%,640px);
@@ -372,46 +359,80 @@ p{
  font-size:14px;
 }
 
-.video-frame{
- width:min(100%,850px);
- padding:8px;
- border-radius:23px;
- border:1px solid #ff9ecb66;
+/* VIDEO - بالطول ومن غير تلاعب في السرعة أو السكيب */
+
+.video-wrapper{
+ position:relative;
+ width:min(360px,82vw);
+ aspect-ratio:9 / 16;
+ max-height:68vh;
+ padding:6px;
+ border-radius:24px;
+ border:1px solid #ff9ecb77;
  background:linear-gradient(135deg,#ff78ae44,#9e5bc544);
  box-shadow:0 0 55px #e84d9133;
- margin-top:20px;
+ margin-top:14px;
+ overflow:hidden;
 }
 
 video{
  width:100%;
+ height:100%;
  display:block;
- border-radius:17px;
- max-height:70vh;
+ object-fit:cover;
+ border-radius:18px;
  background:#000;
+ pointer-events:none;
+}
+
+.video-controls-bar{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ margin-top:14px;
+}
+
+.play-video-btn{
+ border:1px solid #ffb0d0;
+ color:white;
+ padding:11px 26px;
+ border-radius:50px;
+ background:linear-gradient(120deg,#f34e91,#a64ac8);
+ box-shadow:0 5px 25px #e54b9150;
+ font-size:15px;
+ font-weight:800;
+}
+
+/* FINAL - الشاشة ثابتة والكلام هو اللي بيطلع */
+
+#finalScreen{
+ height:100vh;
+ max-height:100vh;
+ overflow:hidden;
+ justify-content:flex-start;
+ padding-top:24px;
+ padding-bottom:16px;
 }
 
 .final-stage{
  width:100%;
- max-width:750px;
- max-height:65vh;
- overflow-y:auto;
+ max-width:720px;
+ height:62vh;
+ overflow:hidden;
  position:relative;
- margin-top:14px;
- padding:8px 15px 30px;
- scrollbar-width:thin;
- scrollbar-color:#ff80b544 transparent;
+ margin-top:12px;
+ mask-image:linear-gradient(transparent,black 12%,black 88%,transparent);
+ -webkit-mask-image:linear-gradient(transparent,black 12%,black 88%,transparent);
 }
 
 .final-moving-text{
- position:relative;
+ position:absolute;
+ top:100%;
+ left:0;
  width:100%;
- transform:translateY(0);
- animation:credits 36s linear 1 forwards;
-}
-
-.final-moving-text.settled{
- animation:none;
- transform:translateY(0);
+ padding:12px 16px;
+ animation:scrollUpText 48s linear forwards;
 }
 
 .final-moving-text p{
@@ -422,25 +443,25 @@ video{
  white-space:pre-line;
 }
 
-@keyframes credits{
- 0%{transform:translateY(12%)}
- 100%{transform:translateY(0)}
+@keyframes scrollUpText{
+ from{transform:translateY(0)}
+ to{transform:translateY(-135%)}
 }
 
 .final-heart{
- font-size:65px;
+ font-size:52px;
  animation:heartbeat 1.2s infinite;
- margin-bottom:10px;
+ margin-bottom:6px;
 }
 
 footer{
  color:#d6a6bc;
  font-size:12px;
- margin-top:16px;
+ margin-top:10px;
 }
 
 @media(max-width:420px){
- .screen{padding:22px 12px}
+ .screen{padding:20px 12px}
  .glass{padding:24px 16px}
  .gallery{gap:8px}
 }
@@ -577,20 +598,25 @@ footer{
 
  <h1>وصلنا لآخر الحكاية</h1>
 
- <p>بس قبل ما أقولك آخر حاجة عايزك تشوفي الفيديو ده للآخر</p>
+ <p>لازم تشوفي الفيديو ده للآخر ومفيش تخطي ولا تحكم في السرعة</p>
 
- <div class="video-frame">
+ <div class="video-wrapper" oncontextmenu="return false;">
 
-  <video id="myVideo" controls playsinline preload="metadata">
+  <video id="myVideo" playsinline preload="metadata" disablePictureInPicture controlsList="nodownload noplaybackrate nofullscreen">
    <source src="copy_759AF201-9356-4305-ACDF-C535CBCB593E 2.mov" type="video/mp4">
    <source src="copy_759AF201-9356-4305-ACDF-C535CBCB593E%202.mov" type="video/mp4">
    <source src="video.mp4" type="video/mp4">
-   المتصفح لا يدعم تشغيل الفيديو
   </video>
 
  </div>
 
- <p class="small" style="margin-top:15px">
+ <div class="video-controls-bar">
+  <button class="play-video-btn" id="videoPlayBtn" type="button" onclick="toggleVideoPlayback()">
+   تشغيل الفيديو ▶️
+  </button>
+ </div>
+
+ <p class="small" style="margin-top:10px">
   خدي وقتك الفيديو معمول مخصوص ليكي ❤️
  </p>
 
@@ -614,15 +640,46 @@ footer{
 
  </div>
 
- <button class="btn" type="button" onclick="restartFinal()">
-  اقري الرسالة من الأول ❤️
- </button>
-
  <footer>16 · 12 · 2026 — بحبك ❤️</footer>
 
 </section>
 
 <script>
+window.addEventListener("error", function(e){
+ if(e) e.preventDefault && e.preventDefault();
+ return true;
+});
+
+window.addEventListener("unhandledrejection", function(e){
+ if(e) e.preventDefault && e.preventDefault();
+});
+
+document.addEventListener("wheel", function(e){
+ if(e.ctrlKey || e.metaKey){
+  e.preventDefault();
+ }
+}, { passive: false });
+
+document.addEventListener("keydown", function(e){
+ if((e.ctrlKey || e.metaKey) && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "0")){
+  e.preventDefault();
+ }
+ if(document.getElementById("videoScreen").classList.contains("active")){
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key)){
+   e.preventDefault();
+  }
+ }
+}, { passive: false });
+
+let lastTouchEnd = 0;
+document.addEventListener("touchend", function(e){
+ const now = Date.now();
+ if(now - lastTouchEnd <= 300){
+  e.preventDefault();
+ }
+ lastTouchEnd = now;
+}, { passive: false });
+
 const particles = document.getElementById("particles");
 
 for(let i=0;i<24;i++){
@@ -990,10 +1047,48 @@ function closePhoto(){
  }
 }
 
-const video=document.getElementById("myVideo");
+const video = document.getElementById("myVideo");
+const videoPlayBtn = document.getElementById("videoPlayBtn");
+let maxPlayedTime = 0;
+
+function lockVideoSpeed(){
+ if(video.playbackRate !== 1){
+  video.playbackRate = 1;
+ }
+}
+
+function toggleVideoPlayback(){
+ lockVideoSpeed();
+ if(video.paused){
+  video.play().catch(()=>{});
+ }else{
+  video.pause();
+ }
+}
+
+video.addEventListener("ratechange", lockVideoSpeed);
+
+video.addEventListener("seeking", ()=>{
+ if(video.currentTime > maxPlayedTime + 0.5){
+  video.currentTime = maxPlayedTime;
+ }
+});
+
+video.addEventListener("timeupdate", ()=>{
+ lockVideoSpeed();
+ if(!video.seeking && video.currentTime > maxPlayedTime){
+  maxPlayedTime = video.currentTime;
+ }
+});
 
 video.addEventListener("play",()=>{
+ lockVideoSpeed();
  pauseBackgroundMusic(true);
+ videoPlayBtn.textContent = "إيقاف مؤقت ⏸️";
+});
+
+video.addEventListener("pause",()=>{
+ videoPlayBtn.textContent = "استكمال الفيديو ▶️";
 });
 
 video.addEventListener("ended",()=>{
@@ -1047,28 +1142,14 @@ const finalMessage=`
 `;
 
 const moving = document.getElementById("finalMovingText");
-moving.addEventListener("animationend", ()=>{
- moving.classList.add("settled");
-});
 
 function showFinal(){
- document.getElementById("finalText").textContent=
- finalMessage;
-
+ document.getElementById("finalText").textContent = finalMessage;
  showScreen("finalScreen");
 
- moving.classList.remove("settled");
- moving.style.animation="none";
+ moving.style.animation = "none";
  void moving.offsetHeight;
- moving.style.animation="credits 36s linear 1 forwards";
-}
-
-function restartFinal(){
- document.getElementById("finalStage").scrollTop = 0;
- moving.classList.remove("settled");
- moving.style.animation="none";
- void moving.offsetHeight;
- moving.style.animation="credits 36s linear 1 forwards";
+ moving.style.animation = "scrollUpText 48s linear forwards";
 }
 </script>
 
